@@ -210,7 +210,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <script>
 {
 // Fill these in before going live. Empty values are hidden on the page.
-const CONFIG = { EMAIL: "", PHONE: "", BOOK_URL: "" };
+const CONFIG = { EMAIL: "jcaballero@ascension-crm.com", PHONE: "(804) 223-4480", BOOK_URL: "" };
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -254,7 +254,7 @@ $("faqs").innerHTML = FAQ.map(f => `<details><summary>${f[0]}</summary><p>${f[1]
 const d = [];
 if (CONFIG.BOOK_URL) d.push(`<p><a class="btn pri" href="${esc(CONFIG.BOOK_URL)}" target="_blank" rel="noopener">Pick a time on the calendar</a></p>`);
 if (CONFIG.EMAIL) d.push(`<p>Email: <a href="mailto:${esc(CONFIG.EMAIL)}">${esc(CONFIG.EMAIL)}</a></p>`);
-if (CONFIG.PHONE) d.push(`<p>Phone or text: <a href="tel:${esc(CONFIG.PHONE.replace(/[^0-9+]/g,""))}">${esc(CONFIG.PHONE)}</a></p>`);
+if (CONFIG.PHONE) d.push(`<p>Phone or text: <a href="tel:+1${esc(CONFIG.PHONE.replace(/[^0-9]/g,""))}">${esc(CONFIG.PHONE)}</a></p>`);
 $("direct").innerHTML = d.join("");
 if (CONFIG.BOOK_URL) for (const a of document.querySelectorAll("[data-book]")) { a.href = CONFIG.BOOK_URL; a.target = "_blank"; a.rel = "noopener"; }
 
