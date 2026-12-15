@@ -13,7 +13,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f0ec);--soft:light-dark(#55554f,#b5b4ad);--line:light-dark(#e3e3df,#33332f);--con:light-dark(#d8d8d4,#3a3a36);--conL:light-dark(#ebebe8,#4a4a45);--conD:light-dark(#b9b9b3,#2a2a27);--panel:light-dark(#f3f3f0,#222220);--y:#ffe600;--yD:#d9c400}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:var(--navh,88px);scroll-behavior:smooth}
+section[id],header[id]{scroll-margin-top:var(--navh,88px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
@@ -39,10 +40,12 @@ nav .links a{text-decoration:none;font-weight:500;padding:8px 0}
 .stairs text{font:600 15px "Hanken Grotesk",sans-serif;fill:var(--ink)}
 .stairs .n{font-size:13px;font-weight:500;fill:var(--soft)}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
-.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);margin-top:28px}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:2px solid var(--ink);margin-top:28px}
 .pk>div{padding:clamp(20px,2.5vw,32px);display:flex;flex-direction:column;gap:10px}
 .pk>div+div{border-left:2px solid var(--ink)}
-@media(max-width:900px){.pk{grid-template-columns:1fr}.pk>div+div{border-left:0;border-top:2px solid var(--ink)}}
+.pk>div.monthly{background:var(--panel)}
+@media(max-width:1100px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.pk>div:nth-child(3){border-left:0}.pk>div:nth-child(n+3){border-top:2px solid var(--ink)}}
+@media(max-width:640px){.pk{grid-template-columns:1fr}.pk>div+div{border-left:0;border-top:2px solid var(--ink)}}
 .price{font-size:46px;font-weight:800;line-height:1}
 .price small{font-size:16px;font-weight:500;color:var(--soft)}
 .meta{color:var(--soft);font-size:15px}
@@ -60,6 +63,10 @@ nav .links a{text-decoration:none;font-weight:500;padding:8px 0}
 .steps p{font-size:16px;color:var(--soft)}
 .steps{align-items:end}
 @media(max-width:820px){.steps{grid-template-columns:1fr;gap:18px}.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:0}.steps li span{height:auto;min-height:56px;margin:0;width:calc(14px + var(--h)*8px)}}
+.audit{background:var(--y);color:#111}.audit .lede{color:#333}.audit .btn{border-color:#111;color:#111}.audit .btn.pri{background:#111;color:#fff}
+.audit .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.audit .row{justify-content:flex-start}
+@media(max-width:820px){.audit .wrap{grid-template-columns:1fr}}
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
 @media(max-width:820px){.cases{grid-template-columns:1fr}}
 .case{border:2px solid var(--ink);padding:clamp(20px,2.5vw,32px);background:var(--bg)}
@@ -104,7 +111,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
  <div>
   <h1>AI, automation and CRM, sized for a small business</h1>
   <p class="lede" style="margin-top:18px">Ascension CRM helps local businesses get found online, book more jobs, and stop doing busywork by hand. You get enterprise-grade CRM and data experience at a small-business scope and price.</p>
-  <div class="row"><a class="btn pri" href="#contact" data-book>Book a free 30-minute call</a><a class="btn" href="#services">See packages and prices</a></div>
+  <div class="row"><a class="btn pri" href="#contact" data-book>Book a free 30-minute call</a><a class="btn" href="#audit">Get a free 5-minute audit</a></div>
   <small>Based in Fredericksburg, Virginia, working with businesses anywhere. Se habla español.</small>
  </div>
  <svg class="stairs" viewBox="0 0 620 460" role="img" aria-label="Four rising steps labeled get found, get booked, automate and add AI">
@@ -112,10 +119,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
  </svg>
 </div></header>
 
+<section class="band audit" id="audit"><div class="wrap">
+ <div>
+  <h2>Free 5-minute audit</h2>
+  <p class="lede">Send your business name and trade, and Johnathan records a short video showing why you're not in Google's map pack yet and the first fixes to make. No cost and no obligation.</p>
+  <p lang="es"><b>Auditoría gratis de 5 minutos.</b> Envíe el nombre de su negocio y le mandamos un video corto en español con lo que puede mejorar para aparecer en Google.</p>
+ </div>
+ <div class="row" style="margin-top:0">
+  <a class="btn pri" href="#contact" data-audit>Get my free audit</a>
+  <a class="btn" href="https://wa.me/18042234480?text=AUDIT" target="_blank" rel="noopener">WhatsApp: AUDIT</a>
+  <a class="btn" href="https://wa.me/18042234480?text=AUDITOR%C3%8DA" target="_blank" rel="noopener" lang="es">WhatsApp: AUDITORÍA</a>
+ </div>
+</div></section>
+
 <section class="band alt" id="services"><div class="wrap">
  <h2>Packages for getting found and booked</h2>
  <p class="lede">Fixed prices for the work most local service businesses need first. Everything is set up in your name, so you own every account.</p>
- <div class="pk" id="pk"></div>
+ <div class="pk" id="pk">
+  <div><span class="mark">Where most clients start</span><h3>Get Found</h3><div class="price">$1,200 <small>one time</small></div><div class="meta">About 2 weeks</div><ul><li>Google Business Profile claimed, verified and filled in with your real photos</li><li>One-page website with your services, the towns you serve and starting-at prices</li><li>Local business number that rings your phone, with texting and an after-hours auto-reply</li><li>Social profile cleanup and a pinned post that points to your site</li><li>Review kit: your Google review link, a QR card and a ready-to-send review text</li><li>Reply scripts on your phone and a 45-minute walkthrough</li></ul></div>
+  <div><h3>Get Booked</h3><div class="price">$2,400 <small>one time</small></div><div class="meta">3 to 4 weeks</div><ul><li>Everything in Get Found</li><li>Online quotes and booking: customers request work, you quote, schedule and invoice in one app</li><li>One lead inbox for website requests, texts and missed calls</li><li>Missed-call text-back while you're on a job</li><li>Automatic review requests after each job and reminders on quotes that haven't booked</li><li>“How did you find us?” built in, with a monthly count by source</li></ul><p class="meta" style="margin-top:auto">Move up from Get Found within 60 days of launch and the full $1,200 counts toward Get Booked.</p></div>
+  <div class="monthly"><h3>Care</h3><div class="price">$149 <small>a month</small></div><div class="meta">After launch, cancel anytime</div><ul><li>Website and price updates</li><li>A monthly Google post with your photos</li><li>Review reply drafts for you to approve</li><li>A monthly lead report</li></ul><p class="meta" style="margin-top:auto">Billing starts the month after launch.</p></div>
+  <div class="monthly"><span class="mark">Hands-off option</span><h3>Care Plus</h3><div class="price">$299 <small>a month</small></div><div class="meta">After launch, cancel anytime</div><ul><li>Everything in Care</li><li>Weekly posts showing your recent work</li><li>Review replies written and posted for you</li><li>A quarterly price check against local competitors</li></ul><p class="meta" style="margin-top:auto">Billing starts the month after launch.</p></div>
+ </div>
  <p class="note">Prices are in US dollars. Tools are billed to you by each provider with no markup, usually about $20 to $40 a month with Get Found and $45 to $90 a month with Get Booked. Projects start with a 50% deposit; the balance is due at launch.</p>
 
  <h2 style="margin-top:clamp(48px,6vw,80px)">Bigger projects, priced by scope</h2>
@@ -158,6 +183,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section class="band" id="about"><div class="wrap about">
  <div>
+  <img id="headshot" alt="Johnathan Caballero, founder of Ascension CRM" hidden style="width:160px;height:160px;object-fit:cover;border-radius:50%;margin-bottom:18px">
   <h2>About Ascension CRM</h2>
   <p class="lede">Ascension CRM was co-founded by Johnathan Caballero, a CRM, data and AI architect with more than 13 years of experience designing systems for Fortune 500 companies and federal agencies.</p>
   <p>Big-company projects taught one lesson that matters even more for a small business: technology only pays off when people actually use it. So we start with how you win and handle work today, set up the fewest tools that do the job, and hand everything over in your name with a walkthrough.</p>
@@ -186,6 +212,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <p class="lede">Tell us a little about your business and we'll reply with times to talk.</p>
   <p>Email: <a href="mailto:jcaballero@ascension-crm.com">jcaballero@ascension-crm.com</a></p>
   <p>Phone or text: <a href="tel:+18042234480">(804) 223-4480</a></p>
+  <p id="social" class="tools" hidden></p>
   <div id="direct"></div>
  </div>
  <form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company_site" id="cf">
@@ -197,7 +224,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <label>Phone <input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
   <label class="full">What do you need help with?
    <select id="f-need" name="need">
-    <option>Not sure yet</option><option>Get Found package</option><option>Get Booked package</option><option>Care plan</option><option>CRM setup or cleanup</option><option>AI assistants and automation</option><option>Data and dashboards</option>
+    <option>Not sure yet</option><option>Free 5-minute audit</option><option>Get Found package</option><option>Get Booked package</option><option>Care plan</option><option>CRM setup or cleanup</option><option>AI assistants and automation</option><option>Data and dashboards</option>
    </select></label>
   <label class="full">Anything else we should know? <textarea id="f-msg" name="message" placeholder="What your business does, where you work, and what's taking too much of your time."></textarea></label>
   <div class="full row" style="margin-top:0;align-items:center"><button class="btn y" type="submit">Send request</button><span id="msg" role="status"></span></div>
@@ -212,17 +239,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <script>
 {
 // Fill these in before going live. Empty values are hidden on the page.
-const CONFIG = { EMAIL: "", PHONE: "", BOOK_URL: "" }; // email and phone are written in the contact section HTML
+// Fill these in to show them. Empty values stay hidden.
+// PHOTO: path to a headshot file in this folder, such as "johnathan.jpg"
+// BOOK_URL: a Calendly or Google booking page
+// SOCIAL: links such as { Instagram: "https://...", Facebook: "https://...", LinkedIn: "https://..." }
+const CONFIG = { EMAIL: "", PHONE: "", BOOK_URL: "", PHOTO: "", SOCIAL: {} }; // email and phone are written in the contact section HTML
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const PK = [
- {name:"Get Found",price:"$1,200",per:"one time",time:"About 2 weeks",mark:"Where most clients start",items:["Google Business Profile claimed, verified and filled in with your real photos","One-page website with your services, the towns you serve and starting-at prices","Local business number that rings your phone, with texting and an after-hours auto-reply","Social profile cleanup and a pinned post that points to your site","Review kit: your Google review link, a QR card and a ready-to-send review text","Reply scripts on your phone and a 45-minute walkthrough"]},
- {name:"Get Booked",price:"$2,400",per:"one time",time:"3 to 4 weeks",mark:"",items:["Everything in Get Found","Online quotes and booking: customers request work, you quote, schedule and invoice in one app","One lead inbox for website requests, texts and missed calls","Missed-call text-back while you're on a job","Automatic review requests after each job and reminders on quotes that haven't booked","“How did you find us?” built in, with a monthly count by source"],foot:"Move up from Get Found within 60 days of launch and the full $1,200 counts toward Get Booked."},
- {name:"Care plans",price:"$149",per:"a month",time:"Month to month, cancel anytime",mark:"",items:["Care, $149 a month: website and price updates, a monthly Google post with photos, review reply drafts and a monthly lead report","Care Plus, $299 a month: everything in Care, plus weekly posts of recent work, review replies handled for you and a quarterly price check"],foot:"Billing starts the month after launch."}
-];
-$("pk").innerHTML = PK.map(p => `<div>${p.mark?`<span class="mark">${p.mark}</span>`:""}<h3>${p.name}</h3><div class="price">${p.price} <small>${p.per}</small></div><div class="meta">${p.time}</div><ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul>${p.foot?`<p class="meta" style="margin-top:auto">${p.foot}</p>`:""}</div>`).join("");
+
 
 const BIG = [
  {name:"CRM setup and cleanup",items:["Pick the right-sized CRM, or fix the one you have","Move your contacts, jobs and history in, cleaned up and without duplicates","Pipelines, reminders and reports that match how you sell","Training for you and your team"]},
@@ -258,6 +284,15 @@ if (CONFIG.BOOK_URL) d.push(`<p><a class="btn pri" href="${esc(CONFIG.BOOK_URL)}
 if (CONFIG.EMAIL) d.push(`<p>Email: <a href="mailto:${esc(CONFIG.EMAIL)}">${esc(CONFIG.EMAIL)}</a></p>`);
 if (CONFIG.PHONE) d.push(`<p>Phone or text: <a href="tel:+1${esc(CONFIG.PHONE.replace(/[^0-9]/g,""))}">${esc(CONFIG.PHONE)}</a></p>`);
 $("direct").innerHTML = d.join("");
+if (CONFIG.PHOTO) { $("headshot").src = CONFIG.PHOTO; $("headshot").hidden = false; }
+const so = Object.entries(CONFIG.SOCIAL || {}).filter(e => e[1]);
+if (so.length) { $("social").innerHTML = so.map(([k,v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(""); $("social").hidden = false; }
+// Audit buttons preselect the audit in the form
+for (const a of document.querySelectorAll("[data-audit]")) a.addEventListener("click", () => { $("f-need").value = "Free 5-minute audit"; });
+// Keep jump targets clear of the sticky header, whose height changes when it wraps
+const nav = document.querySelector("nav");
+const setNav = () => document.documentElement.style.setProperty("--navh", (Math.max(nav.offsetHeight, 60) + 12) + "px");
+const navRO = new ResizeObserver(setNav); navRO.observe(nav); setNav();
 if (CONFIG.BOOK_URL) for (const a of document.querySelectorAll("[data-book]")) { a.href = CONFIG.BOOK_URL; a.target = "_blank"; a.rel = "noopener"; }
 
 // Hero drawing: four rising blocks, light from the upper left
