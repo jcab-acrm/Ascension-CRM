@@ -215,9 +215,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <p id="social" class="tools" hidden></p>
   <div id="direct"></div>
  </div>
- <form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company_site" id="cf">
+ <form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="cf">
   <input type="hidden" name="form-name" value="contact">
-  <label class="hp">Leave this empty <input name="company_site" tabindex="-1" autocomplete="off"></label>
+  <p hidden><label>Leave this empty if you are human <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
   <label>Your name <input id="f-name" name="name" required autocomplete="name"></label>
   <label>Business name <input id="f-biz" name="business" autocomplete="organization"></label>
   <label>Email <input id="f-email" name="email" type="email" required autocomplete="email"></label>
