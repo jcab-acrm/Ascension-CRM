@@ -184,6 +184,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
  <div class="reach">
   <h2>Book a free 30-minute call</h2>
   <p class="lede">Tell us a little about your business and we'll reply with times to talk.</p>
+  <p>Email: <a href="mailto:jcaballero@ascension-crm.com">jcaballero@ascension-crm.com</a></p>
+  <p>Phone or text: <a href="tel:+18042234480">(804) 223-4480</a></p>
   <div id="direct"></div>
  </div>
  <form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company_site" id="cf">
@@ -203,14 +205,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></section>
 
 <footer class="band" style="padding-block:28px"><div class="wrap">
- <span>© 2026 Ascension Marketing Solutions LLC, doing business as Ascension CRM · Fredericksburg, Virginia</span>
+ <span>© 2026 Ascension Marketing Solutions LLC, doing business as Ascension CRM · Fredericksburg, Virginia · jcaballero@ascension-crm.com · (804) 223-4480</span>
  <span class="fl"><a href="terms.html">Terms of service</a><a href="refunds.html">Refund policy</a><a href="privacy.html">Privacy</a><a href="#contact">Contact</a></span>
 </div></footer>
 
 <script>
 {
 // Fill these in before going live. Empty values are hidden on the page.
-const CONFIG = { EMAIL: "jcaballero@ascension-crm.com", PHONE: "(804) 223-4480", BOOK_URL: "" };
+const CONFIG = { EMAIL: "", PHONE: "", BOOK_URL: "" }; // email and phone are written in the contact section HTML
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
