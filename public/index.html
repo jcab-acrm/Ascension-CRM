@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* Client portal: Netlify sign-in, invite and password links land here; send them on to the portal. */
+if(/^#(access_token|invite_token|recovery_token|confirmation_token|email_change_token|error)=/.test(location.hash))location.replace("/portal/"+location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3E%3Crect x=%272%27 y=%2720%27 width=%278%27 height=%278%27 fill=%27%23b9b9b3%27/%3E%3Crect x=%2711%27 y=%2712%27 width=%278%27 height=%2716%27 fill=%27%23d8d8d4%27/%3E%3Crect x=%2720%27 y=%273%27 width=%278%27 height=%2725%27 fill=%27%23ffe600%27/%3E%3C/svg%3E">

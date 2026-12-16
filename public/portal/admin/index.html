@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portal admin | Ascension CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f0ec);--soft:light-dark(#55554f,#b5b4ad);--line:light-dark(#d3d3ce,#44443f);--panel:light-dark(#f3f3f0,#222220);--y:#ffe600;--bad:light-dark(#a40e0e,#ff8a80);--ok:light-dark(#156a2f,#7ddc93)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+header{display:flex;gap:10px;align-items:center;padding:12px max(4vw,14px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header strong{margin-right:auto;font-size:18px}
+main{max-width:1000px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:28px 0 8px;border-top:6px solid var(--y);padding-top:10px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px;padding:8px 10px;min-height:44px}
+textarea{min-height:90px}
+textarea.code{font:13px/1.4 ui-monospace,Menlo,monospace;min-height:320px}
+button,.btn{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:8px 16px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.o{background:transparent;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 200px}
+.row>button{flex:0 0 auto}
+.hint{color:var(--soft);font-size:14px}
+.msg{font-weight:600;min-height:1.5em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.req{border:2px solid var(--line);padding:12px;margin:10px 0}
+.req .meta{color:var(--soft);font-size:14px}
+.req p{white-space:pre-wrap;margin:6px 0}
+.ups td select{min-height:36px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><strong>Portal admin</strong><a class="btn o" href="/portal/" style="background:transparent;color:var(--ink)">Client view</a><button class="o" id="outBtn" hidden>Sign out</button></header>
+<main>
+  <p id="loading" class="hint">Loading…</p>
+
+  <form id="vSignin" hidden style="max-width:420px">
+    <h1>Sign in</h1>
+    <p class="hint">Admins only. Sign in the same way as on the client portal.</p>
+    <button type="button" class="o" id="googleBtn" hidden>Continue with Google</button>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+    <p class="msg bad" id="siMsg" role="alert"></p>
+    <button type="submit">Sign in</button>
+  </form>
+
+  <div id="vNoAdmin" hidden>
+    <h1>Not an admin account</h1>
+    <p id="noAdminWho"></p>
+    <p class="hint">In Netlify, open the site's Identity page, click this user, and add the role <b>admin</b>. Then sign out and back in.</p>
+  </div>
+
+  <div id="vApp" hidden>
+    <h1>Clients</h1>
+    <div class="row">
+      <div><label for="pick">Client</label><select id="pick"></select></div>
+      <div><label for="newSlug">Or start a new client (short id, like <i>cinco-estrellas</i>)</label><input id="newSlug" pattern="[a-z0-9-]+" placeholder="new-client-id"></div>
+      <button type="button" class="o" id="newBtn">Start</button>
+    </div>
+    <p class="hint"><a id="viewLink" href="/portal/">See this client's portal</a></p>
+
+    <h2>Where things stand</h2>
+    <form id="fQuick">
+      <div class="row">
+        <div><label for="qName">Business name</label><input id="qName" maxlength="120"></div>
+        <div><label for="qStage">Stage</label><select id="qStage">
+          <option value="paid">1. Payment received</option><option value="kickoff">2. Kickoff and details</option><option value="build">3. Building the site</option>
+          <option value="review">4. Client review</option><option value="live">5. Live on the web</option><option value="domain">6. On their own domain</option><option value="grow">7. Monthly care</option></select></div>
+      </div>
+      <label for="qNote">What the client sees under the stage</label><textarea id="qNote" maxlength="400"></textarea>
+      <label for="qUpdate">Add an update to their feed (optional, dated today)</label><input id="qUpdate" maxlength="600" placeholder="For example: Your new prices are live.">
+      <label for="qWait">We need from them (one per line)</label><textarea id="qWait"></textarea>
+      <div class="row">
+        <div><label for="qBuilt">Built so far (one per line)</label><textarea id="qBuilt"></textarea></div>
+        <div><label for="qNext">Coming next (one per line)</label><textarea id="qNext"></textarea></div>
+      </div>
+      <label>Recommended upgrades</label>
+      <table class="ups"><thead><tr><th>Upgrade</th><th>Price</th><th>Status</th></tr></thead><tbody id="upRows"></tbody></table>
+      <p class="msg" id="qMsg" role="status"></p>
+      <button type="submit">Save</button>
+    </form>
+
+    <details>
+      <summary>Edit everything (JSON)</summary>
+      <p class="hint">Fields: name, stage, stage_note, links [label, url], plan, timeline [key, date, note], built, next_up, waiting_on_you, upgrades [id, title, priority, price, what, why, url, status], updates [date, text], contact {email, phone}. Unknown fields are dropped. Links must start with https://.</p>
+      <textarea class="code" id="json" spellcheck="false"></textarea>
+      <p class="msg" id="jMsg" role="status"></p>
+      <button type="button" id="jSave">Save JSON</button>
+    </details>
+
+    <h2>Requests</h2>
+    <div id="reqs"></div>
+    <p class="hint" id="reqEmpty">No requests from this client yet.</p>
+
+    <h2>People</h2>
+    <p class="hint">Link each signed-up person to one client. The change shows after their next sign-in, or within an hour. Inviting someone sends them an email from Netlify, so invites are done from the Netlify Identity page.</p>
+    <p class="msg bad" id="usersErr"></p>
+    <table><thead><tr><th>Person</th><th>Signed in</th><th>Client</th></tr></thead><tbody id="users"></tbody></table>
+    <p class="msg" id="uMsg" role="status"></p>
+  </div>
+</main>
+<script type="module">
+import * as Auth from "/portal/auth.js";
+const $=id=>document.getElementById(id);
+function el(tag,attrs={},...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==="text")n.textContent=v;else if(k==="class")n.className=v;else n.setAttribute(k,v)}for(const c of kids)if(c!=null)n.append(c);return n}
+const lines=v=>v.split("\n").map(s=>s.trim()).filter(Boolean);
+function msg(id,text,ok){const m=$(id);m.textContent=text;m.className="msg "+(ok?"ok":"bad")}
+function show(v){["loading","vSignin","vNoAdmin","vApp"].forEach(x=>$(x).hidden=x!==v);$("outBtn").hidden=v==="vSignin"||v==="loading"}
+async function api(path,opts={},retry=true){const r=await fetch(path,{credentials:"same-origin",headers:{"content-type":"application/json"},...opts});if(r.status===401&&retry&&await Auth.refreshSession?.().catch(()=>null))return api(path,opts,false);let b={};try{b=await r.json()}catch{}return{status:r.status,body:b}}
+
+const STATUS={received:"Received",in_progress:"In progress",needs_you:"Needs their answer",quoted:"Price sent",done:"Done",declined:"Not doing"};
+const UPS={recommended:"Recommended",purchased:"Purchased",in_progress:"In progress",done:"Done",hidden:"Hidden"};
+let ADMIN=null,SLUG="",REC=null;
+
+async function loadAdmin(){
+  const {status,body}=await api("/api/portal-admin");
+  if(status===401)return signin();
+  if(status===403){const u=await Auth.getUser();$("noAdminWho").textContent=u?"Signed in as "+u.email+".":"";return show("vNoAdmin")}
+  if(status!==200){$("loading").textContent="Could not load the admin page.";return show("loading")}
+  ADMIN=body;
+  const sel=$("pick");sel.replaceChildren(...body.clients.map(c=>el("option",{value:c.slug,text:c.name+" ("+c.slug+")"})));
+  if(!SLUG||!body.clients.some(c=>c.slug===SLUG))SLUG=new URLSearchParams(location.search).get("client")||body.clients[0]?.slug||"";
+  sel.value=SLUG;renderUsers();show("vApp");if(SLUG)await loadClient();
+}
+async function loadClient(){
+  const {status,body}=await api("/api/portal?client="+encodeURIComponent(SLUG));
+  if(status!==200){msg("qMsg","Could not load "+SLUG+".");return}
+  REC=body.client;$("viewLink").href="/portal/?client="+encodeURIComponent(SLUG);
+  history.replaceState(null,"","?client="+encodeURIComponent(SLUG));
+  fillForm();renderReqs(body.requests||[]);
+}
+function fillForm(){
+  $("qName").value=REC.name||"";$("qStage").value=REC.stage||"paid";$("qNote").value=REC.stage_note||"";$("qUpdate").value="";
+  $("qWait").value=(REC.waiting_on_you||[]).join("\n");$("qBuilt").value=(REC.built||[]).join("\n");$("qNext").value=(REC.next_up||[]).join("\n");
+  $("upRows").replaceChildren(...(REC.upgrades||[]).map((u,i)=>{const s=el("select",{"data-i":String(i),"aria-label":"Status of "+u.title});
+    for(const [v,l] of Object.entries(UPS))s.append(el("option",{value:v,text:l}));s.value=u.status||"recommended";
+    return el("tr",{},el("td",{text:u.title}),el("td",{text:u.price}),el("td",{},s))}));
+  const {slug,updated_at,...rest}=REC;$("json").value=JSON.stringify(rest,null,2);
+}
+async function save(record,msgId){
+  const {status,body}=await api("/api/portal-admin",{method:"POST",body:JSON.stringify({action:"saveClient",client:SLUG,record})});
+  if(status===200){REC=body.client;fillForm();msg(msgId,"Saved. The client sees it on their next visit.",true);const c=ADMIN.clients.find(c=>c.slug===SLUG);if(c)c.name=REC.name;else ADMIN.clients.push({slug:SLUG,name:REC.name,stage:REC.stage});return true}
+  msg(msgId,status===401?"Your sign-in ran out. Reload and sign in.":"Not saved ("+(body.error||status)+").");return false;
+}
+$("fQuick").addEventListener("submit",async ev=>{ev.preventDefault();
+  const r=JSON.parse(JSON.stringify(REC));r.name=$("qName").value;r.stage=$("qStage").value;r.stage_note=$("qNote").value;
+  r.waiting_on_you=lines($("qWait").value);r.built=lines($("qBuilt").value);r.next_up=lines($("qNext").value);
+  document.querySelectorAll("#upRows select").forEach(s=>{r.upgrades[+s.dataset.i].status=s.value});
+  const up=$("qUpdate").value.trim();if(up)r.updates=[{date:new Date().toLocaleDateString("en-CA"),text:up},...(r.updates||[])];
+  // Mark today's date on the timeline step the client just reached.
+  const t=(r.timeline||[]).find(x=>x.key===r.stage);if(t&&!t.date&&r.stage!==REC.stage)t.date=new Date().toLocaleDateString("en-CA");
+  await save(r,"qMsg");
+});
+$("jSave").onclick=async()=>{let r;try{r=JSON.parse($("json").value)}catch(e){return msg("jMsg","That isn't valid JSON: "+e.message)}await save(r,"jMsg")};
+$("pick").onchange=()=>{SLUG=$("pick").value;loadClient()};
+$("newBtn").onclick=async()=>{const s=$("newSlug").value.trim().toLowerCase();
+  if(!/^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/.test(s))return msg("qMsg","Use lowercase letters, numbers and dashes, like cinco-estrellas.");
+  if(ADMIN.clients.some(c=>c.slug===s)){SLUG=s;$("pick").value=s;return loadClient()}
+  SLUG=s;REC={slug:s,name:s,stage:"paid",timeline:["paid","kickoff","build","review","live","domain","grow"].map(k=>({key:k,date:"",note:""})),updates:[],upgrades:[],contact:{email:"jcaballero@ascension-crm.com",phone:"(804) 223-4480"}};
+  if(await save(REC,"qMsg")){$("pick").append(el("option",{value:s,text:REC.name+" ("+s+")"}));$("pick").value=s;$("newSlug").value="";renderReqs([])}
+};
+
+function renderReqs(list){
+  $("reqEmpty").hidden=!!list.length;
+  $("reqs").replaceChildren(...list.map(r=>{
+    const st=el("select",{"aria-label":"Status"});for(const [v,l] of Object.entries(STATUS))st.append(el("option",{value:v,text:l}));st.value=r.status;
+    const rep=el("textarea",{maxlength:"2000","aria-label":"Reply to the client",placeholder:"Reply the client will see in their portal"});rep.value=r.reply||"";
+    const m=el("p",{class:"msg",role:"status"});
+    const b=el("button",{type:"button",text:"Save"});
+    b.onclick=async()=>{const {status,body}=await api("/api/portal-admin",{method:"POST",body:JSON.stringify({action:"updateRequest",client:SLUG,id:r.id,status:st.value,reply:rep.value})});
+      m.textContent=status===200?"Saved. The client sees it on their next visit.":"Not saved ("+(body.error||status)+").";m.className="msg "+(status===200?"ok":"bad")};
+    return el("div",{class:"req"},
+      el("div",{class:"meta",text:new Date(r.created_at).toLocaleString()+" · "+r.type+" · "+r.urgency.replace("_"," ")+" · from "+r.by+(r.lang==="es"?" · wrote in Spanish":"")}),
+      r.where?el("strong",{text:r.where}):null,el("p",{text:r.details}),
+      el("div",{class:"row"},el("div",{},el("label",{text:"Status"}),st),el("div",{style:"flex:3 1 300px"},el("label",{text:"Reply"}),rep),b),m)}));
+}
+function renderUsers(){
+  $("usersErr").textContent=ADMIN.usersError||"";
+  $("users").replaceChildren(...ADMIN.users.map(u=>{
+    const cur=(u.roles.find(r=>r.startsWith("client-"))||"").slice(7);
+    const s=el("select",{"aria-label":"Client for "+u.email});s.append(el("option",{value:"",text:u.roles.includes("admin")?"(admin, no client)":"(not linked)"}));
+    for(const c of ADMIN.clients)s.append(el("option",{value:c.slug,text:c.name}));s.value=cur;
+    s.onchange=async()=>{const {status,body}=await api("/api/portal-admin",{method:"POST",body:JSON.stringify({action:"assignUser",userId:u.id,client:s.value})});
+      msg("uMsg",status===200?u.email+" is now linked"+(s.value?" to "+s.options[s.selectedIndex].text:" to no client")+". It shows after their next sign-in.":"Not changed ("+(body.error||status)+").",status===200)};
+    return el("tr",{},el("td",{text:u.email+(u.confirmed?"":" (invite not accepted yet)")}),el("td",{text:u.lastSignIn?new Date(u.lastSignIn).toLocaleDateString():"never"}),el("td",{},s))}));
+}
+
+async function signin(){show("vSignin");try{const s=await Auth.getSettings();$("googleBtn").hidden=!(s.providers&&s.providers.google)}catch{}}
+$("googleBtn").onclick=()=>Auth.oauthLogin("google");
+$("vSignin").addEventListener("submit",async ev=>{ev.preventDefault();msg("siMsg","");
+  try{await Auth.login($("email").value.trim(),$("pw").value);await loadAdmin()}catch{msg("siMsg","That email or password isn't right.")}});
+$("outBtn").onclick=async()=>{await Auth.logout().catch(()=>{});location.reload()};
+(async()=>{
+  if(/^#(access_token|confirmation_token)=/.test(location.hash)){try{await Auth.handleAuthCallback()}catch{}history.replaceState(null,"",location.pathname+location.search)}
+  const u=await Auth.getUser();if(!u)return signin();await loadAdmin();
+})();
+</script>
+</body>
+</html>

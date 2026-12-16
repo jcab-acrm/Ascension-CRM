@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3E%3Crect x=%272%27 y=%2720%27 width=%278%27 height=%278%27 fill=%27%23b9b9b3%27/%3E%3Crect x=%2711%27 y=%2712%27 width=%278%27 height=%2716%27 fill=%27%23d8d8d4%27/%3E%3Crect x=%2720%27 y=%273%27 width=%278%27 height=%2725%27 fill=%27%23ffe600%27/%3E%3C/svg%3E">
+<title>Client portal | Ascension CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f0ec);--soft:light-dark(#55554f,#b5b4ad);--line:light-dark(#d3d3ce,#44443f);--panel:light-dark(#f3f3f0,#222220);--y:#ffe600;--yD:#d9c400;--bad:light-dark(#a40e0e,#ff8a80);--ok:light-dark(#156a2f,#7ddc93);--warn:light-dark(#7a5a00,#f5d76e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5vw,46px);margin-bottom:10px}h2{font-size:22px;margin:0 0 10px}h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+header{display:flex;align-items:center;gap:10px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+.ghost{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+main{max-width:920px;margin:0 auto;padding:clamp(24px,4vw,52px) max(5vw,16px) 64px}
+.bar{width:56px;height:8px;background:var(--y);margin-bottom:20px}
+.lede{font-size:19px;color:var(--soft)}
+.hint{color:var(--soft);font-size:15px}
+.f{margin-bottom:16px}
+label.l{display:block;font-weight:600;margin-bottom:6px}
+input[type=email],input[type=password],input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px;padding:10px 12px;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--yD);outline-offset:2px}
+.btn{font:600 17px "Hanken Grotesk",sans-serif;min-height:50px;padding:11px 24px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.y{background:var(--y);border-color:var(--y);color:#111}
+.btn.o{background:transparent;color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.card{border:2px solid var(--ink);padding:22px;border-radius:2px}
+.narrow{max-width:460px}
+.or{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:15px;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.err{color:var(--bad);font-weight:600}
+.okmsg{color:var(--ok);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+section{margin-top:40px}
+.chip{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1.5px solid currentColor}
+.chip.ok{color:var(--ok)}.chip.warn{color:var(--warn)}.chip.bad{color:var(--bad)}.chip.soft{color:var(--soft)}
+.now{border-left:8px solid var(--y);background:var(--panel);padding:18px 20px;margin-top:18px}
+.now b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:4px}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+ol.tl li{border-top:6px solid var(--line);padding-top:8px;font-size:15px}
+ol.tl li.done{border-top-color:var(--ink)}
+ol.tl li.cur{border-top-color:var(--y)}
+ol.tl li strong{display:block;font-size:15px}
+ol.tl li span{color:var(--soft);font-size:13px}
+.wait{border:2px solid var(--ink);border-left:8px solid var(--y);padding:18px 20px}
+.wait ul{margin:6px 0 0;padding-left:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding:6px 0 6px 28px;position:relative;border-bottom:1px solid var(--line)}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:12px;width:14px;height:8px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg)}
+ul.next li::before{border:0;width:10px;height:10px;border-radius:50%;background:var(--y);transform:none;top:14px;left:4px}
+details summary{cursor:pointer;font-weight:600;margin:6px 0}
+.ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.up{border:2px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px}
+.up .price{font-weight:800}
+.up .why{color:var(--soft);font-size:15px}
+.up .btn{margin-top:auto;min-height:44px;font-size:15px}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:4px;cursor:pointer;font-size:15px}
+.radios input{width:18px;height:18px;accent-color:var(--ink)}
+.reqs{list-style:none;padding:0;margin:0}
+.reqs li{border-bottom:1px solid var(--line);padding:14px 0}
+.reqs .meta{font-size:14px;color:var(--soft)}
+.reqs .reply{background:var(--panel);padding:10px 12px;margin-top:8px;border-left:4px solid var(--ink)}
+.feed{list-style:none;padding:0;margin:0}
+.feed li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.feed time{color:var(--soft);font-size:15px}
+.adminbar{background:var(--panel);padding:10px 14px;margin-bottom:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.adminbar select{width:auto;min-height:40px}
+footer{color:var(--soft);font-size:15px;text-align:center;padding:24px 16px 40px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="20" width="8" height="8" fill="#b9b9b3"/><rect x="11" y="12" width="8" height="16" fill="#d8d8d4"/><rect x="20" y="3" width="8" height="25" fill="#ffe600"/></svg>Ascension CRM</a>
+  <button type="button" class="ghost" id="langBtn" lang="es">Español</button>
+  <button type="button" class="ghost" id="outBtn" hidden data-t="signOut">Sign out</button>
+</header>
+
+<main id="main" tabindex="-1">
+  <p id="loading" class="hint" data-t="loading">Loading…</p>
+
+  <!-- Signed out -->
+  <div id="vSignin" hidden>
+    <div class="bar" aria-hidden="true"></div>
+    <h1 data-t="siH">Your project portal</h1>
+    <p class="lede" data-t="siP">See where your website stands, what we've built, what we suggest next, and send us changes you'd like.</p>
+    <div class="card narrow">
+      <div id="googleBox" hidden>
+        <button type="button" class="btn o" id="googleBtn" style="width:100%"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="google">Continue with Google</span></button>
+        <div class="or" data-t="or">or</div>
+      </div>
+      <form id="fSignin" novalidate>
+        <div class="f"><label class="l" for="siEmail" data-t="email">Email</label><input type="email" id="siEmail" autocomplete="email" required></div>
+        <div class="f"><label class="l" for="siPw" data-t="password">Password</label><input type="password" id="siPw" autocomplete="current-password" required></div>
+        <p class="err" id="siErr" role="alert" hidden></p>
+        <div class="row"><button class="btn" type="submit" data-t="signIn">Sign in</button><button type="button" class="link" id="forgotBtn" data-t="forgot">Forgot password?</button></div>
+      </form>
+      <form id="fForgot" novalidate hidden>
+        <p data-t="forgotP">Enter your email and we'll send you a link to set a new password.</p>
+        <div class="f"><label class="l" for="fgEmail" data-t="email">Email</label><input type="email" id="fgEmail" autocomplete="email" required></div>
+        <p class="err" id="fgErr" role="alert" hidden></p>
+        <div class="row"><button class="btn" type="submit" data-t="sendLink">Send link</button><button type="button" class="link" id="backBtn" data-t="back">Back to sign in</button></div>
+      </form>
+    </div>
+    <p class="hint" style="margin-top:16px" data-t="inviteOnly">The portal is for Ascension CRM clients. Your invitation comes by email; ask Johnathan if you can't find it.</p>
+  </div>
+
+  <!-- Invite: choose a password -->
+  <div id="vInvite" hidden>
+    <div class="bar" aria-hidden="true"></div>
+    <h1 data-t="invH">Welcome! Choose a password</h1>
+    <p class="lede" data-t="invP">You'll use your email and this password to sign in to your project portal.</p>
+    <form id="fInvite" class="card narrow" novalidate>
+      <div class="f"><label class="l" for="invPw" data-t="newPw">New password (8 or more characters)</label><input type="password" id="invPw" autocomplete="new-password" minlength="8" required></div>
+      <p class="err" id="invErr" role="alert" hidden></p>
+      <button class="btn" type="submit" data-t="createAcct">Create my account</button>
+    </form>
+  </div>
+
+  <!-- Password reset -->
+  <div id="vReset" hidden>
+    <div class="bar" aria-hidden="true"></div>
+    <h1 data-t="rsH">Set a new password</h1>
+    <form id="fReset" class="card narrow" novalidate>
+      <div class="f"><label class="l" for="rsPw" data-t="newPw">New password (8 or more characters)</label><input type="password" id="rsPw" autocomplete="new-password" minlength="8" required></div>
+      <p class="err" id="rsErr" role="alert" hidden></p>
+      <button class="btn" type="submit" data-t="savePw">Save password</button>
+    </form>
+  </div>
+
+  <!-- Signed in, no project linked -->
+  <div id="vNotLinked" hidden>
+    <div class="bar" aria-hidden="true"></div>
+    <h1 data-t="nlH">You're signed in</h1>
+    <p class="lede" data-t="nlP">Your account isn't linked to a project yet. Johnathan links it after your invitation; it can take up to an hour to show. Questions? Email jcaballero@ascension-crm.com.</p>
+    <p class="hint" id="nlWho"></p>
+  </div>
+
+  <!-- The portal -->
+  <div id="vApp" hidden>
+    <div class="adminbar" id="adminBar" hidden>
+      <label for="adminPick" data-t="viewAs">Viewing as client:</label>
+      <select id="adminPick"></select>
+      <a href="/portal/admin/" data-t="adminLink">Open admin</a>
+    </div>
+    <div class="bar" aria-hidden="true"></div>
+    <p class="hint" id="hello"></p>
+    <h1 id="cName"></h1>
+    <div class="now"><b data-t="nowH">Where things stand</b><span id="stageLabel" style="font-weight:800;font-size:20px"></span><p id="stageNote" style="margin:6px 0 0"></p></div>
+    <div class="row" id="links" style="margin-top:16px"></div>
+
+    <section aria-labelledby="tlH">
+      <h2 id="tlH" data-t="tlH">Your timeline</h2>
+      <ol class="tl" id="timeline"></ol>
+    </section>
+
+    <section id="waitSec" aria-labelledby="waitH" hidden>
+      <div class="wait">
+        <h2 id="waitH" data-t="waitH">We need from you</h2>
+        <ul id="waitList"></ul>
+        <p class="hint" style="margin:8px 0 0" data-t="waitHint">Reply in the request form below or by email, whichever is easier.</p>
+      </div>
+    </section>
+
+    <section class="two">
+      <div>
+        <h2 data-t="builtH">Built so far</h2>
+        <ul class="ticks" id="builtTop"></ul>
+        <details id="builtMore" hidden><summary id="builtMoreSum"></summary><ul class="ticks" id="builtRest"></ul></details>
+      </div>
+      <div>
+        <h2 data-t="nextH">Coming next</h2>
+        <ul class="ticks next" id="nextList"></ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="upH" id="upSec">
+      <h2 id="upH" data-t="upH">Recommended upgrades</h2>
+      <p class="hint" data-t="upHint">Ordered by how much we think each one helps you get customers. One-time prices; your monthly plan stays the same.</p>
+      <div class="ups" id="ups"></div>
+    </section>
+
+    <section aria-labelledby="rqH">
+      <h2 id="rqH" data-t="rqH">Ask for a change</h2>
+      <p class="hint" data-t="rqHint">Small changes are included in your plan. If something needs extra work, we'll tell you the price first.</p>
+      <form id="fReq" class="card" novalidate>
+        <fieldset style="border:0;padding:0;margin:0 0 16px">
+          <legend class="l" style="font-weight:600;margin-bottom:6px" data-t="rqType">What kind of request?</legend>
+          <div class="radios">
+            <label><input type="radio" name="type" value="change" checked> <span data-t="tChange">Change something</span></label>
+            <label><input type="radio" name="type" value="feature"> <span data-t="tFeature">Add something new</span></label>
+            <label><input type="radio" name="type" value="problem"> <span data-t="tProblem">Something's broken</span></label>
+            <label><input type="radio" name="type" value="question"> <span data-t="tQuestion">A question</span></label>
+          </div>
+        </fieldset>
+        <div class="f"><label class="l" for="rqWhere" data-t="rqWhere">Where on the site? <span class="hint">(optional)</span></label><input type="text" id="rqWhere" maxlength="200" data-tp="rqWherePh" placeholder="For example: prices section, home page, quote form"></div>
+        <div class="f"><label class="l" for="rqDetails" data-t="rqDetails">What would you like?</label><textarea id="rqDetails" maxlength="3000" required data-tp="rqDetailsPh" placeholder="For example: change our Saturday hours to 9 to 2"></textarea></div>
+        <div class="f"><label class="l" for="rqUrg" data-t="rqUrg">How soon?</label>
+          <select id="rqUrg"><option value="whenever" data-t="uWhenever">Whenever you can</option><option value="this_week" data-t="uWeek">This week</option><option value="urgent" data-t="uUrgent">Urgent: it's hurting business</option></select></div>
+        <p class="err" id="rqErr" role="alert" hidden></p>
+        <p class="okmsg" id="rqOk" role="status" hidden data-t="rqOk">Sent. We'll reply here, usually within 1 business day.</p>
+        <button class="btn" type="submit" id="rqBtn" data-t="rqSend">Send request</button>
+      </form>
+      <h3 style="margin-top:28px" data-t="rqListH">Your requests</h3>
+      <ul class="reqs" id="reqList"></ul>
+      <p class="hint" id="reqEmpty" data-t="reqEmpty">No requests yet.</p>
+    </section>
+
+    <section aria-labelledby="fdH">
+      <h2 id="fdH" data-t="fdH">Updates</h2>
+      <ul class="feed" id="feed"></ul>
+    </section>
+
+    <section>
+      <p class="hint" id="planLine"></p>
+      <p class="hint" id="contactLine"></p>
+    </section>
+  </div>
+
+  <!-- Netlify registers this form at deploy so requests also arrive as form entries. Not shown. -->
+  <form name="portal-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
+    <input name="bot-field"><input name="request_id"><input name="client"><input name="business"><input name="email">
+    <input name="type"><input name="urgency"><input name="where"><textarea name="details"></textarea>
+  </form>
+</main>
+
+<footer>Ascension Marketing Solutions LLC, doing business as Ascension CRM · jcaballero@ascension-crm.com</footer>
+
+<script type="module">
+import * as Auth from "/portal/auth.js";
+
+const ES = {
+  signOut:"Cerrar sesión",loading:"Cargando…",siH:"Su portal de proyecto",siP:"Vea en qué va su sitio web, lo que ya construimos, lo que sugerimos y envíenos los cambios que quiera.",
+  google:"Continuar con Google",or:"o",email:"Correo electrónico",password:"Contraseña",signIn:"Entrar",forgot:"¿Olvidó su contraseña?",
+  forgotP:"Escriba su correo y le enviaremos un enlace para crear una contraseña nueva.",sendLink:"Enviar enlace",back:"Volver",
+  inviteOnly:"El portal es para clientes de Ascension CRM. Su invitación llega por correo; pídasela a Johnathan si no la encuentra.",
+  invH:"¡Bienvenido! Elija una contraseña",invP:"Usará su correo y esta contraseña para entrar a su portal.",newPw:"Contraseña nueva (8 caracteres o más)",createAcct:"Crear mi cuenta",
+  rsH:"Cree una contraseña nueva",savePw:"Guardar contraseña",
+  nlH:"Ya entró",nlP:"Su cuenta aún no está vinculada a un proyecto. Johnathan la vincula después de su invitación; puede tardar hasta una hora en aparecer. ¿Preguntas? Escriba a jcaballero@ascension-crm.com.",
+  viewAs:"Viendo como cliente:",adminLink:"Abrir administración",nowH:"En qué va todo",tlH:"Su línea de tiempo",waitH:"Necesitamos de usted",waitHint:"Responda en el formulario de abajo o por correo, como le sea más fácil.",
+  builtH:"Ya construido",nextH:"Lo que sigue",upH:"Mejoras recomendadas",upHint:"En orden de cuánto creemos que cada una le ayuda a conseguir clientes. Precios de un solo pago; su plan mensual no cambia.",
+  rqH:"Pida un cambio",rqHint:"Los cambios pequeños están incluidos en su plan. Si algo requiere trabajo extra, le decimos el precio primero.",rqType:"¿Qué tipo de pedido?",
+  tChange:"Cambiar algo",tFeature:"Agregar algo nuevo",tProblem:"Algo no funciona",tQuestion:"Una pregunta",rqWhere:"¿En qué parte del sitio? <span class=\"hint\">(opcional)</span>",
+  rqWherePh:"Por ejemplo: sección de precios, página principal, formulario",rqDetails:"¿Qué le gustaría?",rqDetailsPh:"Por ejemplo: cambiar el horario del sábado a 9 a 2",
+  rqUrg:"¿Para cuándo?",uWhenever:"Cuando puedan",uWeek:"Esta semana",uUrgent:"Urgente: está afectando el negocio",rqOk:"Enviado. Le respondemos aquí, normalmente en 1 día hábil.",
+  rqSend:"Enviar pedido",rqListH:"Sus pedidos",reqEmpty:"Todavía no hay pedidos.",fdH:"Novedades",title:"Portal del cliente | Ascension CRM",langBtn:"English",
+  hello:"Conectado como {e}",seeAll:"Ver los {n} restantes",see:"Ver y agregar",
+  st_received:"Recibido",st_in_progress:"En proceso",st_needs_you:"Necesita su respuesta",st_quoted:"Precio enviado",st_done:"Listo",st_declined:"No se hará",
+  up_purchased:"Comprado",up_in_progress:"En proceso",up_done:"Listo",pr_high:"Prioridad alta",pr_medium:"Prioridad media",pr_low:"Prioridad baja",
+  ty_change:"Cambio",ty_feature:"Algo nuevo",ty_problem:"Problema",ty_question:"Pregunta",ur_whenever:"Cuando puedan",ur_this_week:"Esta semana",ur_urgent:"Urgente",
+  sentOn:"Enviado el {d}",ourReply:"Nuestra respuesta:",stageWord:"Etapa {n} de {t}",current:"Ahora",next:"Pendiente",plan:"Su plan: {p}",contact:"¿Preguntas? {e} · {p}",
+  eDetails:"Cuéntenos qué le gustaría (al menos unas palabras).",eSend:"No se pudo enviar. Intente de nuevo o escriba a jcaballero@ascension-crm.com.",eMany:"Ya envió muchos pedidos hoy. Escríbanos por correo si es urgente.",
+  eLogin:"Correo o contraseña incorrectos.",eGeneric:"Algo salió mal. Intente de nuevo.",eWait:"Espere unos minutos antes de pedir otro enlace y revise su correo.",linkSent:"Si ese correo tiene una cuenta, le llegará un enlace en unos minutos.",ePw:"Use 8 caracteres o más.",
+  eLoad:"No pudimos cargar su portal. Recargue la página o escríbanos.",sending:"Enviando…",
+  s_paid:"Pago recibido",s_kickoff:"Inicio y detalles",s_build:"Construyendo su sitio",s_review:"Su revisión",s_live:"Publicado",s_domain:"En su propio dominio",s_grow:"Cuidado mensual"
+};
+const EN_X = {
+  hello:"Signed in as {e}",seeAll:"See the other {n}",see:"See and add",
+  st_received:"Received",st_in_progress:"In progress",st_needs_you:"Needs your answer",st_quoted:"Price sent",st_done:"Done",st_declined:"Not doing",
+  up_purchased:"Purchased",up_in_progress:"In progress",up_done:"Done",pr_high:"High priority",pr_medium:"Medium priority",pr_low:"Low priority",
+  ty_change:"Change",ty_feature:"Something new",ty_problem:"Problem",ty_question:"Question",ur_whenever:"Whenever",ur_this_week:"This week",ur_urgent:"Urgent",
+  sentOn:"Sent {d}",ourReply:"Our reply:",stageWord:"Step {n} of {t}",current:"Now",next:"Up next",plan:"Your plan: {p}",contact:"Questions? {e} · {p}",
+  eDetails:"Tell us what you'd like (a few words at least).",eSend:"We couldn't send this. Try again or email jcaballero@ascension-crm.com.",eMany:"You've sent a lot of requests today. Email us if it's urgent.",
+  eLogin:"That email or password isn't right.",eGeneric:"Something went wrong. Please try again.",eWait:"Please wait a few minutes before asking for another link, and check your email.",linkSent:"If that email has an account, a link will arrive in a few minutes.",ePw:"Use 8 or more characters.",
+  eLoad:"We couldn't load your portal. Reload the page or email us.",sending:"Sending…",
+  s_paid:"Payment received",s_kickoff:"Kickoff and details",s_build:"Building your site",s_review:"Your review",s_live:"Live on the web",s_domain:"On your own domain",s_grow:"Monthly care"
+};
+const STAGES=["paid","kickoff","build","review","live","domain","grow"];
+const EN={};let lang="en";
+document.querySelectorAll("[data-t]").forEach(el=>{EN[el.dataset.t]=el.innerHTML});
+document.querySelectorAll("[data-tp]").forEach(el=>{EN[el.dataset.tp]=el.placeholder});
+EN.title=document.title;EN.langBtn="Español";Object.assign(EN,EN_X);
+const t=(k,v={})=>{let s=(lang==="es"&&ES[k])||EN[k]||k;for(const [a,b] of Object.entries(v))s=s.replaceAll("{"+a+"}",b);return s};
+const $=id=>document.getElementById(id);
+function el(tag,attrs={},...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==="class")n.className=v;else if(k==="text")n.textContent=v;else n.setAttribute(k,v)}for(const c of kids)if(c!=null)n.append(c);return n}
+function setLang(l){lang=l;document.documentElement.lang=l;try{localStorage.setItem("portal-lang",l)}catch{}
+  document.querySelectorAll("[data-t]").forEach(e=>{e.innerHTML=t(e.dataset.t)});
+  document.querySelectorAll("[data-tp]").forEach(e=>{e.placeholder=t(e.dataset.tp)});
+  document.title=t("title");const b=$("langBtn");b.textContent=t("langBtn");b.lang=l==="es"?"en":"es";if(DATA)render()}
+$("langBtn").onclick=()=>setLang(lang==="es"?"en":"es");
+
+const views=["loading","vSignin","vInvite","vReset","vNotLinked","vApp"];
+function show(v){views.forEach(x=>{$(x).hidden=x!==v});$("outBtn").hidden=!["vNotLinked","vApp"].includes(v)}
+function err(id,msg){const e=$(id);e.textContent=msg;e.hidden=!msg}
+const fmtDate=d=>{if(!d)return"";const dt=new Date(d.length===10?d+"T12:00:00":d);return dt.toLocaleDateString(lang==="es"?"es-US":"en-US",{month:"short",day:"numeric",year:"numeric"})};
+
+let DATA=null,ME=null,CLIENT=new URLSearchParams(location.search).get("client")||"";
+
+async function api(path,opts={},retry=true){
+  const r=await fetch(path,{credentials:"same-origin",headers:{"content-type":"application/json"},...opts});
+  // An expired sign-in token gets one quiet refresh before we ask them to sign in again.
+  if(r.status===401&&retry&&await Auth.refreshSession?.().catch(()=>null))return api(path,opts,false);
+  let body={};try{body=await r.json()}catch{}
+  return {status:r.status,body};
+}
+
+async function loadPortal(){
+  show("loading");
+  const q=CLIENT?"?client="+encodeURIComponent(CLIENT):"";
+  const {status,body}=await api("/api/portal"+q);
+  if(status===401){await Auth.logout().catch(()=>{});return showSignin()}
+  if(status===404&&body.error==="not_linked"){
+    const u=await Auth.getUser();
+    if(u&&(u.roles||[]).includes("admin")){location.href="/portal/admin/";return}
+    $("nlWho").textContent=u?t("hello",{e:u.email||""}):"";return show("vNotLinked")}
+  if(status!==200){$("loading").textContent=t("eLoad");return show("loading")}
+  DATA=body;ME=body.me;render();show("vApp");
+}
+
+function chipFor(s){const cls={received:"soft",in_progress:"warn",needs_you:"bad",quoted:"warn",done:"ok",declined:"soft"}[s]||"soft";return el("span",{class:"chip "+cls,text:t("st_"+s)})}
+
+function render(){
+  const c=DATA.client;
+  $("hello").textContent=t("hello",{e:ME.email});
+  $("cName").textContent=c.name;
+  const ix=Math.max(0,STAGES.indexOf(c.stage));
+  $("stageLabel").textContent=t("s_"+c.stage)+" · "+t("stageWord",{n:ix+1,t:STAGES.length});
+  $("stageNote").textContent=c.stage_note||"";
+  const links=$("links");links.replaceChildren(...(c.links||[]).map((l,i)=>el("a",{class:"btn "+(i?"o":"y"),href:l.url,target:"_blank",rel:"noopener",text:l.label})));
+  // Timeline: one entry per stage, filled from the record's timeline notes.
+  const byKey={};(c.timeline||[]).forEach(x=>{byKey[x.key]=x});
+  $("timeline").replaceChildren(...STAGES.map((k,i)=>{const x=byKey[k]||{};const state=i<ix?"done":i===ix?"cur":"";
+    const sub=i<ix?fmtDate(x.date):i===ix?t("current"):t("next");
+    const li=el("li",{class:state},el("strong",{text:t("s_"+k)}),el("span",{text:sub}));if(x.note)li.title=x.note;return li}));
+  const wait=c.waiting_on_you||[];$("waitSec").hidden=!wait.length;$("waitList").replaceChildren(...wait.map(w=>el("li",{text:w})));
+  const built=c.built||[];const top=built.slice(0,6),rest=built.slice(6);
+  $("builtTop").replaceChildren(...top.map(b=>el("li",{text:b})));
+  $("builtMore").hidden=!rest.length;$("builtMoreSum").textContent=t("seeAll",{n:rest.length});$("builtRest").replaceChildren(...rest.map(b=>el("li",{text:b})));
+  $("nextList").replaceChildren(...(c.next_up||[]).map(b=>el("li",{text:b})));
+  const order={high:0,medium:1,low:2};
+  const ups=(c.upgrades||[]).filter(u=>u.status!=="hidden").sort((a,b)=>(a.status==="recommended"?0:1)-(b.status==="recommended"?0:1)||order[a.priority]-order[b.priority]);
+  $("upSec").hidden=!ups.length;
+  $("ups").replaceChildren(...ups.map(u=>{const pc={high:"bad",medium:"warn",low:"soft"}[u.priority];
+    const head=u.status==="recommended"?el("span",{class:"chip "+pc,text:t("pr_"+u.priority)}):el("span",{class:"chip ok",text:t("up_"+u.status)});
+    return el("div",{class:"up"},head,el("h3",{text:u.title}),el("span",{class:"price",text:u.price}),el("p",{text:u.what,style:"margin:0"}),el("p",{class:"why",text:u.why,style:"margin:0"}),
+      u.status==="recommended"&&u.url?el("a",{class:"btn o",href:u.url+(u.url.includes("?")?"&":"?")+"lang="+lang,target:"_blank",rel:"noopener",text:t("see")}):null)}));
+  const reqs=DATA.requests||[];$("reqEmpty").hidden=!!reqs.length;
+  $("reqList").replaceChildren(...reqs.map(r=>el("li",{},
+    el("div",{class:"row"},chipFor(r.status),el("strong",{text:t("ty_"+r.type)+(r.where?" · "+r.where:"")})),
+    el("p",{text:r.details,style:"margin:6px 0 4px;white-space:pre-wrap"}),
+    el("div",{class:"meta",text:t("sentOn",{d:fmtDate(r.created_at)})+" · "+t("ur_"+r.urgency)}),
+    r.reply?el("div",{class:"reply"},el("strong",{text:t("ourReply")+" "}),document.createTextNode(r.reply)):null)));
+  $("feed").replaceChildren(...(c.updates||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)).map(u=>el("li",{},el("time",{datetime:u.date,text:fmtDate(u.date)}),el("span",{text:u.text}))));
+  $("planLine").textContent=c.plan?t("plan",{p:c.plan}):"";
+  $("contactLine").textContent=c.contact&&(c.contact.email||c.contact.phone)?t("contact",{e:c.contact.email||"",p:c.contact.phone||""}):"";
+  const ab=$("adminBar");ab.hidden=!ME.admin;
+}
+
+// Admin "view as" picker
+async function fillAdminPick(){
+  if(!ME||!ME.admin)return;
+  const {status,body}=await api("/api/portal-admin");if(status!==200)return;
+  const sel=$("adminPick");sel.replaceChildren(...body.clients.map(c=>el("option",{value:c.slug,text:c.name})));sel.value=DATA.client.slug;
+  sel.onchange=()=>{CLIENT=sel.value;history.replaceState(null,"","?client="+encodeURIComponent(CLIENT));loadPortal()};
+}
+
+// Request form
+$("fReq").addEventListener("submit",async ev=>{ev.preventDefault();err("rqErr","");$("rqOk").hidden=true;
+  const details=$("rqDetails").value.trim();if(details.length<5){err("rqErr",t("eDetails"));$("rqDetails").focus();return}
+  const btn=$("rqBtn");btn.disabled=true;btn.textContent=t("sending");
+  const {status,body}=await api("/api/portal",{method:"POST",body:JSON.stringify({client:DATA.client.slug,type:document.querySelector('input[name=type]:checked').value,where:$("rqWhere").value,details,urgency:$("rqUrg").value,lang})});
+  btn.disabled=false;btn.innerHTML=t("rqSend");
+  if(status===201){DATA.requests=[body.request,...(DATA.requests||[])];$("rqDetails").value="";$("rqWhere").value="";render();$("rqOk").hidden=false;return}
+  if(status===401)return showSignin();
+  err("rqErr",status===429?t("eMany"):t("eSend"));
+});
+
+// Sign-in
+async function showSignin(){
+  show("vSignin");
+  try{const s=await Auth.getSettings();$("googleBox").hidden=!(s.providers&&s.providers.google)}catch{$("googleBox").hidden=true}
+}
+$("googleBtn").onclick=()=>Auth.oauthLogin("google");
+$("fSignin").addEventListener("submit",async ev=>{ev.preventDefault();err("siErr","");
+  try{await Auth.login($("siEmail").value.trim(),$("siPw").value);await afterLogin()}catch(e){err("siErr",(e&&e.status===400)||/invalid|grant/i.test(e&&e.message||"")?t("eLogin"):t("eGeneric"))}});
+$("forgotBtn").onclick=()=>{$("fSignin").hidden=true;$("fForgot").hidden=false;$("fgEmail").value=$("siEmail").value;$("fgEmail").focus()};
+$("backBtn").onclick=()=>{$("fForgot").hidden=true;$("fSignin").hidden=false};
+$("fForgot").addEventListener("submit",async ev=>{ev.preventDefault();err("fgErr","");
+  try{await Auth.requestPasswordRecovery($("fgEmail").value.trim());err("fgErr","");$("fgErr").hidden=false;$("fgErr").className="okmsg";$("fgErr").textContent=t("linkSent")}
+  catch(e){$("fgErr").className="err";err("fgErr",e&&e.status===429?t("eWait"):t("linkSent"))}});
+let inviteToken="";
+$("fInvite").addEventListener("submit",async ev=>{ev.preventDefault();err("invErr","");const pw=$("invPw").value;if(pw.length<8)return err("invErr",t("ePw"));
+  try{await Auth.acceptInvite(inviteToken,pw);history.replaceState(null,"",location.pathname);await afterLogin()}catch(e){err("invErr",t("eGeneric"))}});
+$("fReset").addEventListener("submit",async ev=>{ev.preventDefault();err("rsErr","");const pw=$("rsPw").value;if(pw.length<8)return err("rsErr",t("ePw"));
+  try{await Auth.updateUser({password:pw});await afterLogin()}catch(e){err("rsErr",t("eGeneric"))}});
+$("outBtn").onclick=async()=>{await Auth.logout().catch(()=>{});DATA=null;location.href="/portal/"};
+
+async function afterLogin(){await loadPortal();await fillAdminPick();$("main").focus()}
+
+// Start
+(async()=>{
+  let start="en";try{start=new URLSearchParams(location.search).get("lang")||localStorage.getItem("portal-lang")||(/^es/i.test(navigator.language||"")?"es":"en")}catch{}
+  setLang(start==="es"?"es":"en");
+  if(/^#(confirmation_token|recovery_token|invite_token|email_change_token|access_token|error)=/.test(location.hash)){
+    try{const r=await Auth.handleAuthCallback();
+      if(r&&r.type==="invite"&&r.token){inviteToken=r.token;history.replaceState(null,"",location.pathname);show("vInvite");$("invPw").focus();return}
+      history.replaceState(null,"",location.pathname+location.search);
+      if(r&&r.type==="recovery"){show("vReset");$("rsPw").focus();return}
+    }catch(e){await showSignin();err("siErr",t("eGeneric"));return}
+  }
+  const u=await Auth.getUser();
+  if(!u)return showSignin();
+  await afterLogin();
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,15 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@netlify/blobs": "11.1.13",
+    "@netlify/identity": "2.0.1",
     "stripe": "23.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "scripts": {
+    "build:auth": "node tools/build-auth.mjs",
+    "test:portal": "node tools/test-portal.mjs"
   }
 }

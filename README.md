@@ -11,3 +11,19 @@ Contact email, phone and booking link are set in `CONFIG` at the top of the scri
 ## Client pages
 - `/clients/mig/`: Mission Infrastructure Group proposal, sample demos and 50% deposit checkout (noindex, not in the nav). Preview of their refreshed site at `/clients/mig/preview/`.
 - Checkout function: `netlify/functions/mig-checkout.mjs` at `/api/mig-checkout`. Prices are fixed in the function. Needs `STRIPE_SECRET_KEY` in Netlify environment variables, then a redeploy.
+
+## Client portal (`/portal/`)
+
+Clients sign in with Netlify Identity to see where their website stands, what's built, recommended upgrades, and to send change requests. Unlisted and noindex.
+
+- `public/portal/index.html`: the client portal (English and Spanish).
+- `public/portal/admin/`: admin page to update a client's stage, feed, lists and upgrades, answer requests, and link people to clients.
+- `netlify/functions/portal.mjs` (`/api/portal`) and `portal-admin.mjs` (`/api/portal-admin`), with shared code in `netlify/lib/portal-lib.mjs`.
+- Client data lives in the Netlify Blobs store `portal`, never in this public repo. The only seed is Just N Case (`netlify/lib/seed/just-n-case.mjs`), copied from its public website.
+- Access: role `client-<slug>` sees only that client; role `admin` sees and edits all. Set roles from the admin page or the Netlify Identity page.
+- New requests are also posted to the Netlify form `portal-request`, so form alerts see them.
+- `public/portal/auth.js` is built from `@netlify/identity` with `npm run build:auth` and committed (Netlify runs no build here).
+- Tests: `npm run test:portal` (add `JSDOM_PATH=/path/to/jsdom/lib/api.js` to also test the pages).
+
+Setup in Netlify (dashboard only): Identity on, Registration "Invite only", Google login on. Netlify sign-in, invite and reset links land on the home page, which forwards them to `/portal/`.
+Optional: `PORTAL_AGENT_KEY` (32+ characters) lets agents read and update the portal with the `x-portal-key` header. Leave unset until wanted.
