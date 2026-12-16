@@ -125,31 +125,139 @@ footer{border-top:1px solid var(--line)}
 footer .fl{display:flex;flex-wrap:wrap;gap:4px 18px}footer .fl a{padding:6px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--soft);font-size:15px}
 </style>
+<style id="tesla">
+/* Tesla-inspired layer: full-screen hero, centered type, blue and light-gray buttons, soft panels */
+:root{--bg:light-dark(#fff,#171a20);--ink:light-dark(#171a20,#f4f4f4);--soft:light-dark(#5c5e62,#b0b3b8);--line:light-dark(#e2e3e3,#393c41);--panel:light-dark(#f4f4f4,#22252b);--blue:#3e6ae1;--blueD:#3457b1;--gbtn:light-dark(#f4f4f4,#393c41);--gbtnT:light-dark(#393c41,#f4f4f4)}
+body{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:500!important;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5vw,48px);line-height:1.1}
+h2{font-size:clamp(28px,3.4vw,40px);text-align:center;margin-bottom:12px}
+h3{font-size:20px}
+.band{padding-block:clamp(64px,10vw,128px)}
+.band>.wrap>h2+.lede,.band>.wrap>.lede:first-child{text-align:center;margin-inline:auto}
+.lede{font-size:17px;color:var(--soft);max-width:60ch}
+.alt{background:var(--panel)}
+/* buttons */
+.btn{font:500 14px/1 "Hanken Grotesk",sans-serif!important;min-height:40px;padding:12px 24px;border:0!important;border-radius:4px!important;background:var(--gbtn)!important;color:var(--gbtnT)!important;transition:background .2s,box-shadow .2s}
+.btn:hover{box-shadow:inset 0 0 0 2px light-dark(#d0d1d2,#5c5e62)}
+.btn.pri,.btn.y{background:var(--blue)!important;color:#fff!important}
+.btn.pri:hover,.btn.y:hover{background:var(--blueD)!important;box-shadow:none}
+.alt .btn:not(.pri):not(.y){background:var(--bg)!important}
+.row{justify-content:center}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:10px max(3vw,14px);transition:background .25s}
+nav.solid{background:light-dark(rgba(255,255,255,.92),rgba(23,26,32,.92));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{gap:10px;font-size:15px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin:0}
+nav .links{justify-content:center;gap:2px}
+nav .links a,.nl{font:500 14px "Hanken Grotesk",sans-serif;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:4px;background:none;border:0;cursor:pointer}
+nav .links a:hover,.nl:hover{background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.1))}
+.nright{display:flex;justify-content:flex-end;gap:4px}
+.menu,.m-only{display:none!important}
+@media(max-width:900px){
+ nav{grid-template-columns:1fr auto}
+ .nright .nl[data-book]{display:none}
+ .menu{display:inline-block!important;background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.1))}
+ nav .links{display:none;position:fixed;inset:0 0 0 auto;width:min(320px,86vw);flex-direction:column;align-items:stretch;padding:72px 20px 24px;background:var(--bg);box-shadow:-20px 0 40px -20px rgba(0,0,0,.3)}
+ nav.open .links{display:flex}
+ nav.open .links a{font-size:16px;padding:14px 12px}
+ nav.open .m-only{display:block!important}
+ nav.open .menu{position:relative;z-index:2}
+}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--navh,64px) + 5vh) 20px 28px;background:linear-gradient(180deg,light-dark(#eef0f3,#1f232b) 0%,var(--bg) 78%);overflow:hidden}
+.hero .sub{font-size:15px;color:var(--soft);margin:8px auto 0}
+.h-img{position:relative;display:block;flex:1;width:min(1040px,94vw);margin:4vh auto 0;max-height:56vh;aspect-ratio:1264/860}
+.h-img .dk{position:absolute;left:0;bottom:4%;width:80%;height:auto;border-radius:8px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.h-img .ph{position:absolute;right:2%;bottom:0;width:23%;height:auto;border:5px solid #171a20;border-radius:20px;box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
+.h-btns{display:flex;gap:16px 24px;justify-content:center;flex-wrap:wrap;margin-top:4vh}
+.h-btns .btn{min-width:min(264px,100%)}
+.h-cap{font-size:12px;color:var(--soft);margin:14px auto 0}
+@media(max-width:600px){.h-img{max-height:none;width:100%;margin-top:5vh;aspect-ratio:auto;flex:0 0 auto;height:62vw}.h-btns{width:100%;flex-direction:column;gap:12px}.h-btns .btn{width:100%}}
+/* intro + spec row */
+.intro{text-align:center;padding-block:clamp(40px,7vw,88px)}
+.intro .lede{text-align:center;margin:0 auto}
+.spec{list-style:none;padding:0;margin:clamp(32px,5vw,56px) auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:880px}
+.spec li{display:grid;gap:4px;padding:0 8px}
+.spec li+li{border-left:1px solid var(--line)}
+.spec b{font-size:clamp(20px,2.4vw,28px);font-weight:500}
+.spec span{font-size:13px;color:var(--soft)}
+.where{font-size:14px;color:var(--soft);margin:28px auto 0}
+@media(max-width:600px){.spec{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.spec li:nth-child(3){border-left:0}}
+/* audit: dark panel */
+.audit{background:#171a20;color:#f4f4f4;padding-block:clamp(64px,9vw,112px)!important}
+.audit .wrap{display:block;border:0;box-shadow:none;padding:0;text-align:center;max-width:760px}
+.audit h2{font-size:clamp(28px,3.4vw,40px);color:#fff}
+.audit .lede,.audit p{color:#b0b3b8;margin-inline:auto}
+.audit .row{justify-content:center;margin-top:28px!important}
+.audit .btn:not(.pri):not(.y){background:rgba(244,244,244,.12)!important;color:#fff!important}
+/* packages */
+.pk{gap:16px;margin-top:40px}
+.pk>div{border:0!important;box-shadow:none!important;background:var(--bg);border-radius:8px;padding:28px 24px}
+.mark{background:none;padding:0;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.price{font-size:32px;font-weight:500}
+.pk li,.big li{color:var(--soft);font-size:15px}
+.note{text-align:center;max-width:70ch;margin:24px auto 0;font-size:14px}
+.big>div{border-top:0;background:var(--bg);border-radius:8px;padding:28px 24px}
+.big{gap:16px}
+/* steps */
+.steps li{border-top:1px solid var(--line)}
+.steps b{font-weight:500}
+/* stories */
+.story{grid-template-columns:1fr!important;justify-items:center;text-align:center;gap:16px}
+.story>div{display:flex!important;flex-direction:column;align-items:center;max-width:760px}
+.story>div>*{grid-column:auto!important;grid-row:auto!important}
+.shots{width:100%;border-radius:8px;padding:clamp(20px,5vw,64px) clamp(20px,5vw,64px) 0}
+.shots .dk{border-radius:6px 6px 0 0}
+.story h3{font-size:clamp(22px,2.4vw,28px)!important;margin-top:16px!important}
+.ticks{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;color:var(--soft);font-size:15px;margin:4px 0 20px!important}
+.ticks li{margin:0}
+.case{border:0;background:var(--panel);border-radius:8px}
+/* about, faq, contact */
+.facts{border-top:1px solid var(--line)}
+.tools span{border:0;background:var(--bg);border-radius:4px;font-size:14px}
+#faq .wrap{max-width:780px}
+label{font-weight:500;font-size:14px;color:var(--soft)}
+input,select,textarea{border:0!important;border-radius:4px!important;background:var(--bg)!important;font-size:15px;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0}
+.picked{border:0;box-shadow:none;background:var(--bg);border-radius:8px}
+.picked b{font-weight:500}
+footer{border-top:0;text-align:center}
+footer .wrap{justify-content:center;flex-direction:column;align-items:center;font-size:12px}
+footer .fl{justify-content:center}
+</style>
 </head>
 <body>
-<nav>
+<nav id="nav">
  <a class="brand" href="#top" aria-label="Ascension CRM home">
-  <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="20" width="8" height="8" fill="var(--conD)"/><rect x="11" y="12" width="8" height="16" fill="var(--con)"/><rect x="20" y="3" width="8" height="25" fill="var(--y)"/></svg>
-  Ascension CRM</a>
- <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#work">Success stories</a><a href="#about">About</a></div>
- <a class="btn y" href="#contact" data-book>Book a free call</a>
+  <svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="20" width="8" height="8" fill="var(--conD)"/><rect x="11" y="12" width="8" height="16" fill="var(--con)"/><rect x="20" y="3" width="8" height="25" fill="var(--y)"/></svg>
+  <span>Ascension CRM</span></a>
+ <div class="links" id="navlinks"><a href="#services">Packages</a><a href="#how">How it works</a><a href="#work">Success stories</a><a href="#about">About</a><a href="#contact" class="m-only">Contact</a></div>
+ <div class="nright"><a class="nl" href="#contact" data-book>Book a free call</a><button class="nl menu" type="button" id="menu" aria-expanded="false" aria-controls="navlinks">Menu</button></div>
 </nav>
 
-<header class="band hero" id="top"><div class="wrap">
- <div>
-  <span class="eyebrow">Digital, AI and CRM consulting</span>
-  <h1>AI, automation and CRM, sized for a small business</h1>
-  <p class="lede" style="margin-top:18px">Ascension CRM helps local businesses get found online, book more jobs, and stop doing busywork by hand. You get enterprise-grade CRM and data experience at a small-business scope and price.</p>
-  <div class="row"><a class="btn pri" href="#contact" data-book>Book a free 30-minute call</a><a class="btn" href="#audit">Get a free 5-minute audit</a></div>
-  <small>Based in Fredericksburg, Virginia, working with businesses anywhere. Se habla español.</small>
+<header class="hero" id="top">
+ <div class="h-top">
+  <h1>AI, automation and CRM</h1>
+  <p class="sub">Sized for a small business. Se habla español.</p>
  </div>
- <ul class="hfacts" aria-label="How we help a business grow">
-  <li><b>Step 1</b><span>Get found</span></li>
-  <li><b>Step 2</b><span>Get booked</span></li>
-  <li><b>Step 3</b><span>Automate</span></li>
-  <li><b>Step 4</b><span>Add AI</span></li>
+ <a class="h-img" href="#work" aria-label="See our customer success stories">
+  <img class="dk" src="success-stories/img/jnc-desktop.jpg" width="1264" height="800" alt="A website Ascension CRM built for Just N Case, a cleaning business, shown on a computer">
+  <img class="ph" src="success-stories/img/jnc-phone.jpg" width="486" height="830" alt="The same website on a phone">
+ </a>
+ <div class="h-btns"><a class="btn pri" href="#contact" data-book>Book a free 30-minute call</a><a class="btn" href="#audit">Get a free 5-minute audit</a></div>
+ <p class="h-cap">Shown: the site we built for Just N Case LLC, Bridgeport, West Virginia</p>
+</header>
+
+<section class="band intro"><div class="wrap">
+ <p class="lede">Ascension CRM helps local businesses get found online, book more jobs, and stop doing busywork by hand. You get enterprise-grade CRM and data experience at a small-business scope and price.</p>
+ <ul class="spec" aria-label="How we help a business grow">
+  <li><b>Get found</b><span>Step 1</span></li>
+  <li><b>Get booked</b><span>Step 2</span></li>
+  <li><b>Automate</b><span>Step 3</span></li>
+  <li><b>Add AI</b><span>Step 4</span></li>
  </ul>
-</div></header>
+ <p class="where">Based in Fredericksburg, Virginia, working with businesses anywhere.</p>
+</div></section>
 
 <section class="band audit" id="audit"><div class="wrap">
  <div>
@@ -372,6 +480,10 @@ $("pk-clear").addEventListener("click", () => { $("f-need").value = "Not sure ye
 const nav = document.querySelector("nav");
 const setNav = () => document.documentElement.style.setProperty("--navh", (Math.max(nav.offsetHeight, 60) + 12) + "px");
 const navRO = new ResizeObserver(setNav); navRO.observe(nav); setNav();
+const solid = () => nav.classList.toggle("solid", scrollY > 24 || nav.classList.contains("open"));
+addEventListener("scroll", solid, { passive: true }); solid();
+$("menu").addEventListener("click", () => { const o = nav.classList.toggle("open"); $("menu").setAttribute("aria-expanded", o); $("menu").textContent = o ? "Close" : "Menu"; solid(); });
+for (const a of document.querySelectorAll("#navlinks a")) a.addEventListener("click", () => { nav.classList.remove("open"); $("menu").setAttribute("aria-expanded", "false"); $("menu").textContent = "Menu"; solid(); });
 if (CONFIG.BOOK_URL) for (const a of document.querySelectorAll("[data-book]")) { a.href = CONFIG.BOOK_URL; a.target = "_blank"; a.rel = "noopener"; }
 
 
