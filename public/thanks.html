@@ -5,12 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3E%3Crect x=%272%27 y=%2720%27 width=%278%27 height=%278%27 fill=%27%23b9b9b3%27/%3E%3Crect x=%2711%27 y=%2712%27 width=%278%27 height=%2716%27 fill=%27%23d8d8d4%27/%3E%3Crect x=%2720%27 y=%273%27 width=%278%27 height=%2725%27 fill=%27%23ffe600%27/%3E%3C/svg%3E">
 <title>Thanks | Ascension CRM</title>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f0ec);--soft:light-dark(#55554f,#b5b4ad)}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;padding:24px}
 main{max-width:560px}h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 14px}p{color:var(--soft)}
 a{display:inline-flex;min-height:44px;align-items:center;padding:10px 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;margin-top:12px}
+</style>
+<style id="theme-mig">
+/* Shared look matching the MIG checkout page: square black buttons, navy hover, lighter headings */
+:root{--navy:light-dark(#14284b,#9fb6e0)}
+h1,h2,h3{font-weight:600!important;letter-spacing:-.02em}
+h1{letter-spacing:-.03em}
+.btn{border-radius:0!important;font-weight:700!important;transition:background .15s,border-color .15s,color .15s}
+.btn.y{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
+.btn.pri:hover,.btn.y:hover{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+input,select,textarea{border-radius:0!important}
+.btn:not(.pri):not(.y):hover{border-color:var(--navy)!important;color:var(--navy)!important}
 </style>
 </head>
 <body><main>

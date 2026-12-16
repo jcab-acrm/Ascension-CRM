@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3E%3Crect x=%272%27 y=%2720%27 width=%278%27 height=%278%27 fill=%27%23b9b9b3%27/%3E%3Crect x=%2711%27 y=%2712%27 width=%278%27 height=%2716%27 fill=%27%23d8d8d4%27/%3E%3Crect x=%2720%27 y=%273%27 width=%278%27 height=%2725%27 fill=%27%23ffe600%27/%3E%3C/svg%3E">
 <title>Start your project | Ascension CRM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f0ec);--soft:light-dark(#55554f,#b5b4ad);--line:light-dark(#d3d3ce,#44443f);--panel:light-dark(#f3f3f0,#222220);--y:#ffe600;--yD:#d9c400;--bad:light-dark(#a40e0e,#ff8a80);--ok:light-dark(#156a2f,#7ddc93)}
 *{box-sizing:border-box;min-width:0}
@@ -59,6 +59,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 #done .btn{margin-top:4px}
 footer{color:var(--soft);font-size:15px;text-align:center;padding:24px 16px 40px}
 [hidden]{display:none!important}
+</style>
+<style id="theme-mig">
+/* Shared look matching the MIG checkout page: square black buttons, navy hover, lighter headings */
+:root{--navy:light-dark(#14284b,#9fb6e0)}
+h1,h2,h3{font-weight:600!important;letter-spacing:-.02em}
+h1{letter-spacing:-.03em}
+.btn{border-radius:0!important;font-weight:700!important;transition:background .15s,border-color .15s,color .15s}
+.btn.y{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
+.btn.pri:hover,.btn.y:hover{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+input,select,textarea{border-radius:0!important}
+.btn:not(.o):not([disabled]):hover{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+.btn.o:hover{border-color:var(--navy)!important;color:var(--navy)!important}
 </style>
 </head>
 <body>
