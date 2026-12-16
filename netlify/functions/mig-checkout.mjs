@@ -6,6 +6,11 @@
 import Stripe from "stripe";
 
 const PACKAGES = {
+  starter: {
+    name: "Gov-Ready Starter",
+    price: 75000,
+    desc: "Buyer section on the current site (UEI, CAGE, NAICS, certifications, capability statement download), capability statement PDF refresh, LinkedIn page and Google Search Console.",
+  },
   gov: {
     name: "Gov-Ready Foundation",
     price: 150000,
@@ -41,7 +46,9 @@ export default async (req) => {
   let body;
   try { body = await req.json(); } catch { return json(400, { error: "Bad request." }); }
 
-  const picked = [...new Set(Array.isArray(body.packages) ? body.packages : [])].filter((p) => PACKAGES[p]);
+  let picked = [...new Set(Array.isArray(body.packages) ? body.packages : [])].filter((p) => PACKAGES[p]);
+  // The Starter is a smaller version of the Foundation, so never charge for both.
+  if (picked.includes("gov")) picked = picked.filter((p) => p !== "starter");
   if (!picked.length) return json(400, { error: "Please pick at least one package." });
   const careKey = CARE[body.care] ? body.care : "none";
 
