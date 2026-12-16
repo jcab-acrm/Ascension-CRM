@@ -62,6 +62,14 @@ nav .btn{min-height:40px;padding:8px 16px;font-size:15px}
 .meta{color:var(--soft);font-size:15px}
 .pk ul,.big ul{margin:4px 0 0;padding-left:20px}.pk li,.big li{margin-bottom:7px}
 .mark{align-self:flex-start;background:var(--con);font-size:13px;font-weight:600;padding:3px 10px}
+.qs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px clamp(24px,4vw,48px);align-items:center;margin-top:28px;border:2px solid var(--ink);box-shadow:inset 6px 0 0 var(--y);background:var(--bg);padding:clamp(20px,3vw,30px) clamp(20px,3vw,30px) clamp(20px,3vw,30px) clamp(28px,4vw,40px)}
+.qs ul{margin:8px 0 0;padding-left:20px}.qs li{margin-bottom:5px}
+.qs .badge{display:inline-block;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;margin-bottom:12px}
+.qs .price s{font-size:.45em;font-weight:500;color:var(--soft);margin-left:8px;text-decoration-thickness:2px}
+.qs .ends{font-weight:600;font-size:15px;margin-top:8px}.qs .ends b{box-shadow:inset 0 -6px 0 var(--y)}
+.qs .row{margin-top:14px}
+@media(max-width:820px){.qs{grid-template-columns:1fr}}
+[hidden]{display:none!important}
 .note{margin-top:16px;color:var(--soft);font-size:15px}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
 .big>div{background:var(--bg);border-top:4px solid var(--ink);padding:22px 4px 4px}
@@ -199,6 +207,12 @@ nav .links a:hover,.nl:hover{background:light-dark(rgba(0,0,0,.06),rgba(255,255,
 .note{text-align:center;max-width:70ch;margin:24px auto 0;font-size:14px}
 .big>div{border-top:0;background:var(--bg);border-radius:8px;padding:28px 24px}
 .big{gap:16px}
+/* quick start offer */
+.qs{border:0!important;box-shadow:none!important;border-radius:8px;padding:28px clamp(20px,3vw,32px)!important;margin-top:40px}
+.qs .badge{background:none!important;color:var(--blue)!important;padding:0!important;font-size:12px!important;font-weight:500!important;letter-spacing:.08em}
+.qs h3{font-weight:500}.qs li{color:var(--soft);font-size:15px}
+.qs .ends b{box-shadow:none;color:var(--ink)}
+.qs .row{justify-content:flex-start}
 /* steps */
 .steps li{border-top:1px solid var(--line)}
 .steps b{font-weight:500}
@@ -276,13 +290,28 @@ footer .fl{justify-content:center}
  <h2>Packages for getting found and booked</h2>
  <p class="lede">Fixed prices for the work most local service businesses need first. Everything is set up in your name, so you own every account.</p>
  <!-- Each package card ends with a Choose button: data-pick names the option it selects in the request form (added to the list if missing) and data-price is shown above the form. -->
+ <div class="qs" id="quick-start">
+  <div>
+   <span class="badge" data-qs-offer>New-client offer · 50% off</span>
+   <h3 style="font-size:clamp(22px,2.4vw,28px)">Quick Start</h3>
+   <p style="margin:0">The fastest way to get online, live in about 5 business days.</p>
+   <ul><li>One-page website with your services, towns and starting prices</li><li>Quote request form that emails you</li><li>Your own .com domain, first year included</li><li>Google review link and a QR card</li></ul>
+  </div>
+  <div>
+   <div class="price"><span data-qs-price>$174.50</span><s data-qs-offer aria-label="regular price $349">$349</s> <small>one time</small></div>
+   <div class="ends" data-qs-offer>Offer ends <b>Dec 31 at 11:59 PM ET</b></div>
+   <div class="meta" data-qs-offer>For new clients, one per business.</div>
+   <div class="row"><a class="btn pri" href="/quick-start/">Get Quick Start</a></div>
+   <p class="meta" style="margin:10px 0 0">Move up to Get Found within 60 days and what you paid counts toward it.</p>
+  </div>
+ </div>
  <div class="pk" id="pk">
   <div><span class="mark">Where most clients start</span><h3>Get Found</h3><div class="price">$1,200 <small>one time</small></div><div class="meta">About 2 weeks</div><ul><li>Google Business Profile claimed, verified and filled in with your real photos</li><li>One-page website with your services, the towns you serve and starting-at prices</li><li>Local business number that rings your phone, with texting and an after-hours auto-reply</li><li>Social profile cleanup and a pinned post that points to your site</li><li>Review kit: your Google review link, a QR card and a ready-to-send review text</li><li>Reply scripts on your phone and a 45-minute walkthrough</li></ul><div class="pfoot"><a class="btn pri" href="#contact" data-pick="Get Found package" data-price="$1,200 one time">Choose Get Found</a></div></div>
   <div><h3>Get Booked</h3><div class="price">$2,400 <small>one time</small></div><div class="meta">3 to 4 weeks</div><ul><li>Everything in Get Found</li><li>Online quotes and booking: customers request work, you quote, schedule and invoice in one app</li><li>One lead inbox for website requests, texts and missed calls</li><li>Missed-call text-back while you're on a job</li><li>Automatic review requests after each job and reminders on quotes that haven't booked</li><li>“How did you find us?” built in, with a monthly count by source</li></ul><div class="pfoot"><p class="meta">Move up from Get Found within 60 days of launch and the full $1,200 counts toward Get Booked.</p><a class="btn pri" href="#contact" data-pick="Get Booked package" data-price="$2,400 one time">Choose Get Booked</a></div></div>
   <div class="monthly"><h3>Care</h3><div class="price">$149 <small>a month</small></div><div class="meta">After launch, cancel anytime</div><ul><li>Website and price updates</li><li>A monthly Google post with your photos</li><li>Review reply drafts for you to approve</li><li>A monthly lead report</li></ul><div class="pfoot"><p class="meta">Billing starts the month after launch.</p><a class="btn" href="#contact" data-pick="Care plan" data-price="$149 a month">Choose Care</a></div></div>
   <div class="monthly"><span class="mark">Hands-off option</span><h3>Care Plus</h3><div class="price">$299 <small>a month</small></div><div class="meta">After launch, cancel anytime</div><ul><li>Everything in Care</li><li>Weekly posts showing your recent work</li><li>Review replies written and posted for you</li><li>A quarterly price check against local competitors</li></ul><div class="pfoot"><p class="meta">Billing starts the month after launch.</p><a class="btn" href="#contact" data-pick="Care Plus plan" data-price="$299 a month">Choose Care Plus</a></div></div>
  </div>
- <p class="note">Prices are in US dollars. Tools are billed to you by each provider with no markup, usually about $20 to $40 a month with Get Found and $45 to $90 a month with Get Booked. Projects start with a 50% deposit; the balance is due at launch.</p>
+ <p class="note">Prices are in US dollars. Tools are billed to you by each provider with no markup, usually about $20 to $40 a month with Get Found and $45 to $90 a month with Get Booked. Projects start with a 50% deposit; the balance is due at launch. Quick Start is paid in full when you order.</p>
 
  <h2 style="margin-top:clamp(48px,6vw,80px)">Bigger projects, priced by scope</h2>
  <p class="lede">When you're ready for more than a website and booking, we scope it on a free call and send a fixed quote.</p>
@@ -396,7 +425,7 @@ footer .fl{justify-content:center}
   <label>Phone <input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
   <label class="full">What do you need help with?
    <select id="f-need" name="need">
-    <option>Not sure yet</option><option>Free 5-minute audit</option><option>Get Found package</option><option>Get Booked package</option><option>Care plan</option><option>Care Plus plan</option><option>CRM setup or cleanup</option><option>AI assistants and automation</option><option>Data and dashboards</option>
+    <option>Not sure yet</option><option>Free 5-minute audit</option><option>Quick Start package</option><option>Get Found package</option><option>Get Booked package</option><option>Care plan</option><option>Care Plus plan</option><option>CRM setup or cleanup</option><option>AI assistants and automation</option><option>Data and dashboards</option>
    </select></label>
   <label class="full">Anything else we should know? <textarea id="f-msg" name="message" placeholder="What your business does, where you work, and what's taking too much of your time."></textarea></label>
   <div class="full row" style="margin-top:0;align-items:center"><button class="btn y" type="submit">Send request</button><span id="msg" role="status"></span></div>
@@ -445,7 +474,7 @@ const FAQ = [
  ["Who owns the website and accounts?","You do. Every account is created in your business's name, and we hand over access at launch."],
  ["What will the tools cost me each month?","Each provider bills you directly with no markup. Expect about $20 to $40 a month with Get Found and about $45 to $90 a month with Get Booked, depending on the tools you pick."],
  ["Do I have to use Salesforce?","No. Most small businesses don't need it. We recommend the simplest tool that fits, and Salesforce only when your team and data have outgrown lighter options."],
- ["How do payments work?","A 50% deposit reserves your start date and the balance is due at launch. Care plans are billed monthly and you can cancel anytime. Payments are processed securely by Stripe. See our <a href=\"refunds.html\">refund policy</a> for cancellations."],
+ ["How do payments work?","A 50% deposit reserves your start date and the balance is due at launch. Quick Start is paid in full when you order. Care plans are billed monthly and you can cancel anytime. Payments are processed securely by Stripe. See our <a href=\"refunds.html\">refund policy</a> for cancellations."],
  ["Can you work with my business if I'm not in Virginia?","Yes. Calls and walkthroughs happen by video, and everything we set up is online."]
 ];
 $("faqs").innerHTML = FAQ.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
@@ -501,6 +530,14 @@ $("cf").addEventListener("submit", e => {
   .catch(() => { msg.textContent = "That didn't go through. Please try again in a minute."; });
 });
 }
+</script>
+<script>
+// Quick Start new-client offer: same end time as netlify/functions/quickstart-checkout.mjs
+(() => {
+  if (Date.now() < Date.parse("2027-01-01T05:00:00Z")) return;
+  for (const el of document.querySelectorAll("[data-qs-offer]")) el.hidden = true;
+  for (const el of document.querySelectorAll("[data-qs-price]")) el.textContent = "$349";
+})();
 </script>
 </body>
 </html>

@@ -12,6 +12,11 @@ Contact email, phone and booking link are set in `CONFIG` at the top of the scri
 - `/clients/mig/`: Mission Infrastructure Group proposal, sample demos and 50% deposit checkout (noindex, not in the nav). Preview of their refreshed site at `/clients/mig/preview/`.
 - Checkout function: `netlify/functions/mig-checkout.mjs` at `/api/mig-checkout`. Prices are fixed in the function. Needs `STRIPE_SECRET_KEY` in Netlify environment variables, then a redeploy.
 
+## Quick Start offer (`/quick-start/`)
+- Offer page with checkout at `/quick-start/`, banner in the home page Packages section, thank-you page linking to `/start/`.
+- Checkout function: `netlify/functions/quickstart-checkout.mjs` at `/api/quickstart-checkout`. Paid in full. $174.50 (50% off $349) until Dec 31, 2026, 11:59 PM Eastern (`offerEnds`), then $349. The server decides the price; the pages hide the offer badge and show $349 after that time without a redeploy. Same end time is written in both pages' scripts.
+- Needs `STRIPE_SECRET_KEY` in Netlify environment variables (same key as the MIG checkout), then a redeploy.
+
 ## Client portal (`/portal/`)
 
 Clients sign in with Netlify Identity to see where their website stands, what's built, recommended upgrades, and to send change requests. Unlisted and noindex.
