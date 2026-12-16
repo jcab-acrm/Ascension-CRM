@@ -55,6 +55,8 @@ nav .btn{min-height:40px;padding:8px 16px;font-size:15px}
 .pk>div:first-child{border-color:var(--ink);box-shadow:inset 0 6px 0 var(--y)}
 @media(max-width:1100px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.pk{grid-template-columns:1fr}}
+.pfoot{margin-top:auto;padding-top:8px;display:grid;gap:12px}.pfoot .btn{width:100%}
+.picked{grid-column:1/-1;border:2px solid var(--ink);box-shadow:inset 6px 0 0 var(--y);padding:14px 16px 14px 22px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline}.picked b{font-size:19px}.picked span{color:var(--soft);font-size:15px}.picked button{margin-left:auto;background:none;border:0;padding:0;font:inherit;font-size:15px;text-decoration:underline;color:var(--ink);cursor:pointer}
 .price{font-size:38px;font-weight:700;line-height:1;letter-spacing:-.02em}
 .price small{font-size:16px;font-weight:500;color:var(--soft)}
 .meta{color:var(--soft);font-size:15px}
@@ -165,11 +167,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="band alt" id="services"><div class="wrap">
  <h2>Packages for getting found and booked</h2>
  <p class="lede">Fixed prices for the work most local service businesses need first. Everything is set up in your name, so you own every account.</p>
+ <!-- Each package card ends with a Choose button: data-pick names the option it selects in the request form (added to the list if missing) and data-price is shown above the form. -->
  <div class="pk" id="pk">
-  <div><span class="mark">Where most clients start</span><h3>Get Found</h3><div class="price">$1,200 <small>one time</small></div><div class="meta">About 2 weeks</div><ul><li>Google Business Profile claimed, verified and filled in with your real photos</li><li>One-page website with your services, the towns you serve and starting-at prices</li><li>Local business number that rings your phone, with texting and an after-hours auto-reply</li><li>Social profile cleanup and a pinned post that points to your site</li><li>Review kit: your Google review link, a QR card and a ready-to-send review text</li><li>Reply scripts on your phone and a 45-minute walkthrough</li></ul></div>
-  <div><h3>Get Booked</h3><div class="price">$2,400 <small>one time</small></div><div class="meta">3 to 4 weeks</div><ul><li>Everything in Get Found</li><li>Online quotes and booking: customers request work, you quote, schedule and invoice in one app</li><li>One lead inbox for website requests, texts and missed calls</li><li>Missed-call text-back while you're on a job</li><li>Automatic review requests after each job and reminders on quotes that haven't booked</li><li>“How did you find us?” built in, with a monthly count by source</li></ul><p class="meta" style="margin-top:auto">Move up from Get Found within 60 days of launch and the full $1,200 counts toward Get Booked.</p></div>
-  <div class="monthly"><h3>Care</h3><div class="price">$149 <small>a month</small></div><div class="meta">After launch, cancel anytime</div><ul><li>Website and price updates</li><li>A monthly Google post with your photos</li><li>Review reply drafts for you to approve</li><li>A monthly lead report</li></ul><p class="meta" style="margin-top:auto">Billing starts the month after launch.</p></div>
-  <div class="monthly"><span class="mark">Hands-off option</span><h3>Care Plus</h3><div class="price">$299 <small>a month</small></div><div class="meta">After launch, cancel anytime</div><ul><li>Everything in Care</li><li>Weekly posts showing your recent work</li><li>Review replies written and posted for you</li><li>A quarterly price check against local competitors</li></ul><p class="meta" style="margin-top:auto">Billing starts the month after launch.</p></div>
+  <div><span class="mark">Where most clients start</span><h3>Get Found</h3><div class="price">$1,200 <small>one time</small></div><div class="meta">About 2 weeks</div><ul><li>Google Business Profile claimed, verified and filled in with your real photos</li><li>One-page website with your services, the towns you serve and starting-at prices</li><li>Local business number that rings your phone, with texting and an after-hours auto-reply</li><li>Social profile cleanup and a pinned post that points to your site</li><li>Review kit: your Google review link, a QR card and a ready-to-send review text</li><li>Reply scripts on your phone and a 45-minute walkthrough</li></ul><div class="pfoot"><a class="btn pri" href="#contact" data-pick="Get Found package" data-price="$1,200 one time">Choose Get Found</a></div></div>
+  <div><h3>Get Booked</h3><div class="price">$2,400 <small>one time</small></div><div class="meta">3 to 4 weeks</div><ul><li>Everything in Get Found</li><li>Online quotes and booking: customers request work, you quote, schedule and invoice in one app</li><li>One lead inbox for website requests, texts and missed calls</li><li>Missed-call text-back while you're on a job</li><li>Automatic review requests after each job and reminders on quotes that haven't booked</li><li>“How did you find us?” built in, with a monthly count by source</li></ul><div class="pfoot"><p class="meta">Move up from Get Found within 60 days of launch and the full $1,200 counts toward Get Booked.</p><a class="btn pri" href="#contact" data-pick="Get Booked package" data-price="$2,400 one time">Choose Get Booked</a></div></div>
+  <div class="monthly"><h3>Care</h3><div class="price">$149 <small>a month</small></div><div class="meta">After launch, cancel anytime</div><ul><li>Website and price updates</li><li>A monthly Google post with your photos</li><li>Review reply drafts for you to approve</li><li>A monthly lead report</li></ul><div class="pfoot"><p class="meta">Billing starts the month after launch.</p><a class="btn" href="#contact" data-pick="Care plan" data-price="$149 a month">Choose Care</a></div></div>
+  <div class="monthly"><span class="mark">Hands-off option</span><h3>Care Plus</h3><div class="price">$299 <small>a month</small></div><div class="meta">After launch, cancel anytime</div><ul><li>Everything in Care</li><li>Weekly posts showing your recent work</li><li>Review replies written and posted for you</li><li>A quarterly price check against local competitors</li></ul><div class="pfoot"><p class="meta">Billing starts the month after launch.</p><a class="btn" href="#contact" data-pick="Care Plus plan" data-price="$299 a month">Choose Care Plus</a></div></div>
  </div>
  <p class="note">Prices are in US dollars. Tools are billed to you by each provider with no markup, usually about $20 to $40 a month with Get Found and $45 to $90 a month with Get Booked. Projects start with a 50% deposit; the balance is due at launch.</p>
 
@@ -268,8 +271,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section class="band alt" id="contact"><div class="wrap contact">
  <div class="reach">
-  <h2>Book a free 30-minute call</h2>
-  <p class="lede">Tell us a little about your business and we'll reply with times to talk.</p>
+  <h2>Send a request</h2>
+  <p class="lede">Choose a package above or tell us what you need. We'll reply with next steps and times for a free 30-minute call.</p>
   <p>Email: <a href="mailto:jcaballero@ascension-crm.com">jcaballero@ascension-crm.com</a></p>
   <p>Phone or text: <a href="tel:+18042234480">(804) 223-4480</a></p>
   <p id="social" class="tools" hidden></p>
@@ -278,13 +281,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
  <form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="cf">
   <input type="hidden" name="form-name" value="contact">
   <p hidden><label>Leave this empty if you are human <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="picked" id="picked" hidden><b id="pk-name"></b><span id="pk-price"></span><button type="button" id="pk-clear">Change</button><span style="flex-basis:100%">No payment now. We'll reply to confirm the details and how to pay the 50% deposit.</span></div>
   <label>Your name <input id="f-name" name="name" required autocomplete="name"></label>
   <label>Business name <input id="f-biz" name="business" autocomplete="organization"></label>
   <label>Email <input id="f-email" name="email" type="email" required autocomplete="email"></label>
   <label>Phone <input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
   <label class="full">What do you need help with?
    <select id="f-need" name="need">
-    <option>Not sure yet</option><option>Free 5-minute audit</option><option>Get Found package</option><option>Get Booked package</option><option>Care plan</option><option>CRM setup or cleanup</option><option>AI assistants and automation</option><option>Data and dashboards</option>
+    <option>Not sure yet</option><option>Free 5-minute audit</option><option>Get Found package</option><option>Get Booked package</option><option>Care plan</option><option>Care Plus plan</option><option>CRM setup or cleanup</option><option>AI assistants and automation</option><option>Data and dashboards</option>
    </select></label>
   <label class="full">Anything else we should know? <textarea id="f-msg" name="message" placeholder="What your business does, where you work, and what's taking too much of your time."></textarea></label>
   <div class="full row" style="margin-top:0;align-items:center"><button class="btn y" type="submit">Send request</button><span id="msg" role="status"></span></div>
@@ -348,7 +352,22 @@ if (CONFIG.PHOTO) { $("headshot").src = CONFIG.PHOTO; $("headshot").hidden = fal
 const so = Object.entries(CONFIG.SOCIAL || {}).filter(e => e[1]);
 if (so.length) { $("social").innerHTML = so.map(([k,v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(""); $("social").hidden = false; }
 // Audit buttons preselect the audit in the form
-for (const a of document.querySelectorAll("[data-audit]")) a.addEventListener("click", () => { $("f-need").value = "Free 5-minute audit"; });
+for (const a of document.querySelectorAll("[data-audit]")) a.addEventListener("click", () => { $("f-need").value = "Free 5-minute audit"; showPick(); });
+
+// Package Choose buttons: select the package in the request form and show it above the fields
+function showPick() {
+  const v = $("f-need").value, b = [...document.querySelectorAll("[data-pick]")].find(x => x.dataset.pick === v);
+  $("picked").hidden = !b;
+  if (b) { $("pk-name").textContent = v.replace(/ (package|plan)$/, ""); $("pk-price").textContent = b.dataset.price || ""; }
+}
+for (const b of document.querySelectorAll("[data-pick]")) b.addEventListener("click", () => {
+  const s = $("f-need"), v = b.dataset.pick;
+  if (![...s.options].some(o => o.value === v)) s.add(new Option(v, v), 2);
+  s.value = v; showPick();
+  setTimeout(() => $("f-name").focus({ preventScroll: true }), 400);
+});
+$("f-need").addEventListener("change", showPick);
+$("pk-clear").addEventListener("click", () => { $("f-need").value = "Not sure yet"; showPick(); $("f-need").focus(); });
 // Keep jump targets clear of the sticky header, whose height changes when it wraps
 const nav = document.querySelector("nav");
 const setNav = () => document.documentElement.style.setProperty("--navh", (Math.max(nav.offsetHeight, 60) + 12) + "px");
