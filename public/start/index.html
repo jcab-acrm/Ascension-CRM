@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3E%3Crect x=%272%27 y=%2720%27 width=%278%27 height=%278%27 fill=%27%23b9b9b3%27/%3E%3Crect x=%2711%27 y=%2712%27 width=%278%27 height=%2716%27 fill=%27%23d8d8d4%27/%3E%3Crect x=%2720%27 y=%273%27 width=%278%27 height=%2725%27 fill=%27%23ffe600%27/%3E%3C/svg%3E">
+<title>Start your project | Ascension CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f0ec);--soft:light-dark(#55554f,#b5b4ad);--line:light-dark(#d3d3ce,#44443f);--panel:light-dark(#f3f3f0,#222220);--y:#ffe600;--yD:#d9c400;--bad:light-dark(#a40e0e,#ff8a80);--ok:light-dark(#156a2f,#7ddc93)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,52px);margin-bottom:14px}h2{font-size:22px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:64ch}
+a{color:inherit}
+header{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+.lang{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 64px}
+.bar{width:56px;height:8px;background:var(--y);margin-bottom:22px}
+.lede{font-size:19px;color:var(--soft)}
+fieldset{border:0;border-top:2px solid var(--ink);margin:34px 0 0;padding:22px 0 0}
+legend{padding:0;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--soft);font-size:15px;margin:2px 0 14px}
+.f{margin-bottom:18px}
+label.l{display:block;font-weight:600;margin-bottom:6px}
+.opt{font-weight:400;color:var(--soft);font-size:15px}
+input[type=text],input[type=email],input[type=tel],input[type=datetime-local],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px;padding:10px 12px;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.pick:focus-within{outline:3px solid var(--yD);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:4px;cursor:pointer}
+.radios input{width:20px;height:20px;accent-color:var(--ink)}
+.pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed var(--soft);border-radius:6px;padding:26px 16px;cursor:pointer;background:var(--panel)}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.pick b{font-size:18px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px;list-style:none;padding:0}
+.thumbs li{position:relative;aspect-ratio:1;background:var(--panel);border-radius:4px;overflow:hidden;display:grid;place-items:center;font-size:13px;color:var(--soft);text-align:center;padding:4px}
+.thumbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.meter{font-size:15px;color:var(--soft);margin-top:8px}
+.fallback .f{margin-bottom:10px}
+.err{color:var(--bad);font-weight:600}
+.btn{font:600 17px "Hanken Grotesk",sans-serif;min-height:52px;padding:12px 26px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:progress}
+.send{margin-top:30px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.done{border-top:2px solid var(--ink);padding-top:26px}
+.done .check{width:56px;height:56px;border-radius:50%;background:var(--y);display:grid;place-items:center;margin-bottom:18px}
+footer{color:var(--soft);font-size:15px;text-align:center;padding:24px 16px 40px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="20" width="8" height="8" fill="#b9b9b3"/><rect x="11" y="12" width="8" height="16" fill="#d8d8d4"/><rect x="20" y="3" width="8" height="25" fill="#ffe600"/></svg>Ascension CRM</span>
+  <button type="button" class="lang" id="langBtn" lang="es">Español</button>
+</header>
+
+<main>
+<div id="intro">
+  <div class="bar" aria-hidden="true"></div>
+  <h1 data-t="h1">Let's get your project started</h1>
+  <p class="lede" data-t="lede">Thank you for your payment. This form takes about 5 minutes. It gives us your call times, the phone number for your website and photos of your work, so we can start building right after the call.</p>
+</div>
+
+<form name="intake" method="POST" action="/start/sent.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" id="intake" novalidate>
+  <input type="hidden" name="form-name" value="intake">
+  <input type="hidden" name="client_link" id="client_link" value="">
+  <input type="hidden" name="language" id="language" value="en">
+  <input type="hidden" name="photo_count" id="photo_count" value="0">
+  <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+  <fieldset>
+    <legend><h2 data-t="s1">1. About you</h2></legend>
+    <div class="two">
+      <div class="f"><label class="l" for="business" data-t="business">Business name</label>
+        <input type="text" id="business" name="business" required autocomplete="organization"></div>
+      <div class="f"><label class="l" for="contact_name" data-t="contact">Your name</label>
+        <input type="text" id="contact_name" name="contact_name" required autocomplete="name"></div>
+    </div>
+    <div class="f"><label class="l" for="email" data-t="email">Email</label>
+      <input type="email" id="email" name="email" required autocomplete="email"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend><h2 data-t="s2">2. Phone number for your website</h2></legend>
+    <p class="hint" data-t="phoneHint">The number customers should call or text. It will show on your site.</p>
+    <div class="f"><label class="l" for="phone" data-t="phone">Phone number</label>
+      <input type="tel" id="phone" name="phone_for_site" required autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555"></div>
+    <div class="f" role="radiogroup" aria-labelledby="waL">
+      <span class="l" id="waL" style="display:block;font-weight:600;margin-bottom:6px" data-t="wa">Does this number have WhatsApp?</span>
+      <div class="radios">
+        <label><input type="radio" name="whatsapp" value="Yes" required> <span data-t="yes">Yes</span></label>
+        <label><input type="radio" name="whatsapp" value="No"> <span data-t="no">No</span></label>
+        <label><input type="radio" name="whatsapp" value="Not sure"> <span data-t="unsure">Not sure</span></label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><h2 data-t="s3">3. Kickoff call times</h2></legend>
+    <p class="hint" data-t="callHint">Pick three times that work for a 30-minute call. We'll confirm one by email.</p>
+    <div class="f"><label class="l" for="call1" data-t="c1">First choice</label>
+      <input type="datetime-local" id="call1" name="call_time_1" required step="900"></div>
+    <div class="f"><label class="l" for="call2" data-t="c2">Second choice</label>
+      <input type="datetime-local" id="call2" name="call_time_2" required step="900"></div>
+    <div class="f"><label class="l" for="call3" data-t="c3">Third choice</label>
+      <input type="datetime-local" id="call3" name="call_time_3" required step="900"></div>
+    <div class="two">
+      <div class="f"><label class="l" for="tz" data-t="tz">Your time zone</label>
+        <select id="tz" name="time_zone" required>
+          <option value="Eastern (ET)" data-t="tzE">Eastern (ET)</option>
+          <option value="Central (CT)" data-t="tzC">Central (CT)</option>
+          <option value="Mountain (MT)" data-t="tzM">Mountain (MT)</option>
+          <option value="Pacific (PT)" data-t="tzP">Pacific (PT)</option>
+          <option value="Atlantic / Puerto Rico (AST)" data-t="tzA">Atlantic / Puerto Rico (AST)</option>
+          <option value="Other" data-t="tzO">Other</option>
+        </select></div>
+      <div class="f"><label class="l" for="call_more" data-t="more">More times <span class="opt" data-t="optional">(optional)</span></label>
+        <input type="text" id="call_more" name="call_times_more" data-tp="morePh" placeholder="For example: any weekday after 4 PM"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><h2 data-t="s4">4. Where you work</h2></legend>
+    <div class="f"><label class="l" for="area" data-t="area">Towns or areas you serve</label>
+      <textarea id="area" name="service_area" required rows="3" data-tp="areaPh" placeholder="For example: Bridgeport, Clarksburg, Fairmont"></textarea></div>
+  </fieldset>
+
+  <fieldset>
+    <legend><h2 data-t="s5">5. Photos of your work</h2></legend>
+    <p class="hint" data-t="photoHint">Up to 10 photos of your best work, before-and-after pairs, your team or your logo. We shrink them on your phone before sending, so this works on mobile data. You can also send them later.</p>
+    <div id="smartPick" hidden>
+      <label class="pick" for="picker">
+        <input type="file" id="picker" accept="image/*" multiple>
+        <b data-t="pickBtn">Add photos</b>
+        <span class="hint" style="margin:0" data-t="pickSub">Choose from your phone or computer</span>
+      </label>
+      <ul class="thumbs" id="thumbs" aria-live="polite"></ul>
+      <p class="meter" id="meter"></p>
+    </div>
+    <div class="fallback" id="fallback">
+      <p class="hint" data-t="fallbackHint">One photo per box, 8 MB total.</p>
+      <div class="f"><input type="file" name="photo_1" accept="image/*"></div>
+      <div class="f"><input type="file" name="photo_2" accept="image/*"></div>
+      <div class="f"><input type="file" name="photo_3" accept="image/*"></div>
+      <div class="f"><input type="file" name="photo_4" accept="image/*"></div>
+      <div class="f"><input type="file" name="photo_5" accept="image/*"></div>
+      <div class="f"><input type="file" name="photo_6" accept="image/*"></div>
+      <div class="f"><input type="file" name="photo_7" accept="image/*"></div>
+      <div class="f"><input type="file" name="photo_8" accept="image/*"></div>
+      <div class="f"><input type="file" name="photo_9" accept="image/*"></div>
+      <div class="f"><input type="file" name="photo_10" accept="image/*"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><h2 data-t="s6">6. Anything else for your website</h2></legend>
+    <div class="f"><label class="l" for="notes" data-t="notes">Services, prices, hours, reviews, social links, or anything you want us to know <span class="opt" data-t="optional">(optional)</span></label>
+      <textarea id="notes" name="notes" rows="5"></textarea></div>
+  </fieldset>
+
+  <div class="send">
+    <p class="err" id="err" role="alert" hidden></p>
+    <button type="submit" class="btn" id="sendBtn" data-t="send">Send to Ascension CRM</button>
+    <p class="hint" style="margin:0" data-t="sendHint">Only Johnathan at Ascension CRM sees what you send here.</p>
+  </div>
+</form>
+
+<div class="done" id="done" hidden tabindex="-1">
+  <div class="check" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h1 data-t="doneH">Got it, thank you</h1>
+  <p class="lede" data-t="doneP">We have your call times, phone number and photos. Johnathan will email you within one business day to confirm your kickoff call.</p>
+  <p data-t="doneP2">If you think of something else, just reply to that email.</p>
+</div>
+</main>
+
+<footer>Ascension Marketing Solutions LLC, doing business as Ascension CRM · jcaballero@ascension-crm.com</footer>
+
+<script>
+(function(){
+var T={es:{
+h1:"Empecemos su proyecto",
+lede:"Gracias por su pago. Este formulario toma unos 5 minutos. Nos da sus horarios para la llamada, el teléfono para su sitio web y fotos de su trabajo, para empezar a construir justo después de la llamada.",
+s1:"1. Sus datos",business:"Nombre del negocio",contact:"Su nombre",email:"Correo electrónico",
+s2:"2. Teléfono para su sitio web",phoneHint:"El número al que los clientes deben llamar o escribir. Aparecerá en su sitio.",phone:"Número de teléfono",
+wa:"¿Este número tiene WhatsApp?",yes:"Sí",no:"No",unsure:"No estoy seguro",
+s3:"3. Horarios para la llamada inicial",callHint:"Elija tres horarios para una llamada de 30 minutos. Le confirmaremos uno por correo.",
+c1:"Primera opción",c2:"Segunda opción",c3:"Tercera opción",tz:"Su zona horaria",
+tzE:"Este (ET)",tzC:"Central (CT)",tzM:"Montaña (MT)",tzP:"Pacífico (PT)",tzA:"Atlántico / Puerto Rico (AST)",tzO:"Otra",
+more:"Otros horarios <span class=\"opt\" data-t=\"optional\">(opcional)</span>",optional:"(opcional)",morePh:"Por ejemplo: cualquier día entre semana después de las 4 PM",
+s4:"4. Dónde trabaja",area:"Pueblos o zonas que atiende",areaPh:"Por ejemplo: Carolina, Isla Verde, Condado",
+s5:"5. Fotos de su trabajo",photoHint:"Hasta 10 fotos de sus mejores trabajos, pares de antes y después, su equipo o su logo. Las reducimos en su teléfono antes de enviarlas, así funciona con datos móviles. También puede enviarlas después.",
+pickBtn:"Agregar fotos",pickSub:"Elija desde su teléfono o computadora",fallbackHint:"Una foto por casilla, 8 MB en total.",
+s6:"6. Algo más para su sitio web",notes:"Servicios, precios, horario, reseñas, redes sociales o lo que quiera que sepamos <span class=\"opt\" data-t=\"optional\">(opcional)</span>",
+send:"Enviar a Ascension CRM",sendHint:"Solo Johnathan de Ascension CRM ve lo que envía aquí.",
+doneH:"Recibido, gracias",doneP:"Tenemos sus horarios, su teléfono y sus fotos. Johnathan le escribirá dentro de un día hábil para confirmar su llamada inicial.",doneP2:"Si se le ocurre algo más, solo responda a ese correo.",
+title:"Empiece su proyecto | Ascension CRM",
+eReq:"Complete los campos marcados en rojo.",eSend:"No se pudo enviar. Revise su conexión e intente de nuevo, o escriba a jcaballero@ascension-crm.com.",
+sending:"Enviando…",preparing:"Preparando fotos…",photosOf:"{n} de 10 fotos · {mb} MB de 7 MB",tooMany:"Máximo 10 fotos. Se agregaron las primeras.",tooBig:"Las fotos pasan de 7 MB. Quite algunas para poder enviar.",noRead:"No se pudo leer esta foto",remove:"Quitar foto",langBtn:"English"
+}};
+var EN={},lang="en",q=new URLSearchParams(location.search);
+document.querySelectorAll("[data-t]").forEach(function(el){EN[el.dataset.t]=el.innerHTML});
+document.querySelectorAll("[data-tp]").forEach(function(el){EN[el.dataset.tp]=el.placeholder});
+EN.title=document.title;
+Object.assign(EN,{eReq:"Please fill in the fields marked in red.",eSend:"We couldn't send this. Check your connection and try again, or email jcaballero@ascension-crm.com.",sending:"Sending…",preparing:"Preparing photos…",photosOf:"{n} of 10 photos · {mb} MB of 7 MB",tooMany:"Up to 10 photos. We added the first ones.",tooBig:"The photos are over 7 MB. Remove a few to send.",noRead:"Couldn't read this photo",remove:"Remove photo",langBtn:"Español"});
+function t(k){return (lang==="es"&&T.es[k])||EN[k]}
+function setLang(l){lang=l;document.documentElement.lang=l;
+  document.querySelectorAll("[data-t]").forEach(function(el){el.innerHTML=t(el.dataset.t)});
+  document.querySelectorAll("[data-tp]").forEach(function(el){el.placeholder=t(el.dataset.tp)});
+  document.title=t("title");var b=document.getElementById("langBtn");b.textContent=t("langBtn");b.lang=l==="es"?"en":"es";
+  document.getElementById("language").value=l;render();}
+document.getElementById("langBtn").onclick=function(){setLang(lang==="es"?"en":"es")};
+
+var form=document.getElementById("intake");
+var client=(q.get("client")||"").slice(0,120),who=(q.get("name")||"").slice(0,80);
+document.getElementById("client_link").value=client;
+if(client)document.getElementById("business").value=client;
+if(who)document.getElementById("contact_name").value=who;
+
+try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||"",m={"America/New_York":0,"America/Detroit":0,"America/Indiana/Indianapolis":0,"America/Chicago":1,"America/Denver":2,"America/Phoenix":2,"America/Los_Angeles":3,"America/Puerto_Rico":4};
+  if(z in m)document.getElementById("tz").selectedIndex=m[z];}catch(e){}
+var now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());var min=now.toISOString().slice(0,10)+"T00:00";
+["call1","call2","call3"].forEach(function(id){document.getElementById(id).min=min});
+
+// Photos: shrink in the browser so 10 fit in Netlify's ~8 MB per submission
+var LIMIT=7*1024*1024,MAXN=10,MAXSIDE=1600,items=[];
+document.getElementById("smartPick").hidden=false;document.getElementById("fallback").hidden=true;
+document.querySelectorAll("#fallback input").forEach(function(i){i.disabled=true});
+var picker=document.getElementById("picker"),thumbs=document.getElementById("thumbs"),meter=document.getElementById("meter"),note="";
+function total(){return items.reduce(function(s,i){return s+(i.blob?i.blob.size:0)},0)}
+function render(){thumbs.innerHTML="";items.forEach(function(it,ix){var li=document.createElement("li");
+  if(it.url){var im=document.createElement("img");im.src=it.url;im.alt=it.name;li.appendChild(im)}else{li.textContent=it.blob===null?t("noRead"):"…"}
+  var b=document.createElement("button");b.type="button";b.textContent="×";b.setAttribute("aria-label",t("remove")+" "+(ix+1));
+  b.onclick=function(){if(it.url)URL.revokeObjectURL(it.url);items.splice(ix,1);note="";render()};li.appendChild(b);thumbs.appendChild(li)});
+  var mb=(total()/1048576).toFixed(1);
+  meter.textContent=(items.length?t("photosOf").replace("{n}",items.length).replace("{mb}",mb):"")+(note?" · "+note:"")+(total()>LIMIT?" · "+t("tooBig"):"");
+  meter.className="meter"+(total()>LIMIT?" err":"");}
+function shrink(file){return new Promise(function(res){
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){var w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,MAXSIDE/Math.max(w,h));
+    var c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    c.toBlob(function(b){if(!b||(b.size>file.size&&s===1))b=file;res(b)},"image/jpeg",0.82)};
+  img.onerror=function(){URL.revokeObjectURL(url);res(file.size<=2*1048576?file:null)};
+  img.src=url;})}
+picker.addEventListener("change",function(){var files=[].slice.call(picker.files);picker.value="";note="";
+  var room=MAXN-items.length;if(files.length>room){note=t("tooMany");files=files.slice(0,room)}
+  files.forEach(function(f){var it={name:f.name,blob:undefined,url:""};items.push(it);
+    it.p=shrink(f).then(function(b){it.blob=b;if(b)it.url=URL.createObjectURL(b);render()})});render();});
+
+form.addEventListener("submit",function(ev){ev.preventDefault();var err=document.getElementById("err");err.hidden=true;
+  var bad=null;form.querySelectorAll("[required]").forEach(function(el){var ok=el.type==="radio"?!!form.querySelector('input[name="'+el.name+'"]:checked'):el.checkValidity();
+    el.setAttribute("aria-invalid",ok?"false":"true");el.style.borderColor=ok?"":"var(--bad)";if(!ok&&!bad)bad=el});
+  if(bad){err.textContent=t("eReq");err.hidden=false;bad.focus();return}
+  if(total()>LIMIT){err.textContent=t("tooBig");err.hidden=false;picker.focus();return}
+  var btn=document.getElementById("sendBtn");btn.disabled=true;btn.textContent=t("preparing");
+  Promise.all(items.map(function(i){return i.p})).then(function(){
+    if(total()>LIMIT){render();throw new Error("big")}
+    var ok=items.filter(function(i){return i.blob});document.getElementById("photo_count").value=ok.length;
+    var fd=new FormData(form);for(var n=1;n<=MAXN;n++)fd.delete("photo_"+n);
+    ok.forEach(function(it,ix){var base=(it.name||"photo").replace(/\.[^.]+$/,"").replace(/[^\w-]+/g,"-").slice(0,40)||"photo";
+      fd.append("photo_"+(ix+1),it.blob,base+(it.blob.type==="image/jpeg"?".jpg":"")) });
+    btn.textContent=t("sending");
+    return fetch("/",{method:"POST",body:fd});
+  }).then(function(r){if(!r.ok)throw new Error(r.status);
+    form.hidden=true;document.getElementById("intro").hidden=true;var d=document.getElementById("done");d.hidden=false;d.focus();window.scrollTo(0,0);
+  }).catch(function(e){err.textContent=e&&e.message==="big"?t("tooBig"):t("eSend");err.hidden=false;btn.disabled=false;btn.innerHTML=t("send")});
+});
+if(q.get("lang")==="es")setLang("es");else render();
+})();
+</script>
+</body>
+</html>

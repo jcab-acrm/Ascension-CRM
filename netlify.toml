@@ -10,3 +10,9 @@
   for = "/clients/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Client intake form is only for paying clients: keep it out of search engines.
+[[headers]]
+  for = "/start/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
