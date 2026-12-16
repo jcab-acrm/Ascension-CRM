@@ -174,13 +174,20 @@ nav .links a:hover,.nl:hover{background:light-dark(rgba(0,0,0,.06),rgba(255,255,
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--navh,64px) + 5vh) 20px 28px;background:linear-gradient(180deg,light-dark(#eef0f3,#1f232b) 0%,var(--bg) 78%);overflow:hidden}
 .hero .sub{font-size:15px;color:var(--soft);margin:8px auto 0}
-.h-img{position:relative;display:block;flex:1;width:min(1040px,94vw);margin:4vh auto 0;max-height:56vh;aspect-ratio:1264/860}
+.h-img{position:relative;display:block;flex:none;height:min(52vh,62vw);aspect-ratio:1264/860;max-width:94vw;margin:4vh auto 0}
 .h-img .dk{position:absolute;left:0;bottom:4%;width:80%;height:auto;border-radius:8px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
 .h-img .ph{position:absolute;right:2%;bottom:0;width:23%;height:auto;border:5px solid #171a20;border-radius:20px;box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
-.h-btns{display:flex;gap:16px 24px;justify-content:center;flex-wrap:wrap;margin-top:4vh}
+.h-btns{display:flex;gap:16px 24px;justify-content:center;flex-wrap:wrap;margin-top:4vh;width:100%}
 .h-btns .btn{min-width:min(264px,100%)}
 .h-cap{font-size:12px;color:var(--soft);margin:14px auto 0}
-@media(max-width:600px){.h-img{max-height:none;width:100%;margin-top:5vh;aspect-ratio:auto;flex:0 0 auto;height:62vw}.h-btns{width:100%;flex-direction:column;gap:12px}.h-btns .btn{width:100%}}
+@media(max-width:600px){.h-img{height:62vw;margin-top:5vh}.h-btns{width:100%;flex-direction:column;gap:12px}.h-btns .btn{width:100%}}
+/* quick 3 steps */
+.q3{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:none}
+.q3 li{background:var(--bg);border-radius:8px;padding:32px 28px;text-align:left}
+.qn{display:block;font-size:56px;line-height:1;font-weight:500;color:var(--blue);margin-bottom:20px}
+.q3 h3{font-size:22px;margin-bottom:8px}
+.q3 p{color:var(--soft);margin:0}
+@media(max-width:820px){.q3{grid-template-columns:1fr}.q3 li{padding:24px 22px}.qn{font-size:44px;margin-bottom:12px}}
 /* intro + spec row */
 .intro{text-align:center;padding-block:clamp(40px,7vw,88px)}
 .intro .lede{text-align:center;margin:0 auto}
@@ -273,6 +280,17 @@ footer .fl{justify-content:center}
  <p class="where">Based in Fredericksburg, Virginia, working with businesses anywhere.</p>
 </div></section>
 
+<section class="band alt quick" id="how"><div class="wrap">
+ <h2>See your new website before you pay a cent</h2>
+ <p class="lede">Three steps. Live in under 4 hours, on average.</p>
+ <ol class="q3">
+  <li><span class="qn">1</span><h3>We build your preview</h3><p>Tell us about your business and we build a working preview of your website. You pay nothing to see it.</p></li>
+  <li><span class="qn">2</span><h3>Pick your package</h3><p>Love it? Choose the standard package and any upgrades you want. You see every price up front.</p></li>
+  <li><span class="qn">3</span><h3>Pay, add your brand, go live</h3><p>Pay, send your photos and logo, and we publish it on the web for your customers.</p></li>
+ </ol>
+ <div class="row" style="margin-top:36px"><a class="btn pri" href="#contact" data-pick="Free website preview" data-price="Free. You pay only if you go ahead.">Get my free preview</a><a class="btn" href="#work">See sites we've built</a></div>
+</div></section>
+
 <section class="band audit" id="audit"><div class="wrap">
  <div>
   <h2>Free 5-minute audit</h2>
@@ -318,8 +336,8 @@ footer .fl{justify-content:center}
  <div class="big" id="big"></div>
 </div></section>
 
-<section class="band" id="how"><div class="wrap">
- <h2>How a project runs</h2>
+<section class="band" id="process"><div class="wrap">
+ <h2>How bigger projects run</h2>
  <p class="lede">One person you talk to from the first call to the walkthrough. Nothing goes public until you've seen it.</p>
  <ol class="steps" id="steps2"></ol>
 </div></section>
