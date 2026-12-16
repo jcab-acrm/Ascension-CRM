@@ -27,3 +27,8 @@ Clients sign in with Netlify Identity to see where their website stands, what's 
 
 Setup in Netlify (dashboard only): Identity on, Registration "Invite only", Google login on. Netlify sign-in, invite and reset links land on the home page, which forwards them to `/portal/`.
 Optional: `PORTAL_AGENT_KEY` (32+ characters) lets agents read and update the portal with the `x-portal-key` header. Leave unset until wanted.
+
+## Customer success stories
+- Home page section `#work` lists stories as `<article class="story">` cards. To add a client, copy the Just N Case card, then copy `public/success-stories/just-n-case/` to a new folder and change its text.
+- Screenshots live in `public/success-stories/img/` (JPEG, about 1264px wide for computer shots, about 490px for phone shots).
+- Only use facts and photos the client has made public, and no quotes or testimonials unless the client gave them for this use.

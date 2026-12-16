@@ -69,6 +69,14 @@ nav .links a{text-decoration:none;font-weight:500;padding:8px 0}
 .audit .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
 .audit .row{justify-content:flex-start}
 @media(max-width:820px){.audit .wrap{grid-template-columns:1fr}}
+.stories{display:grid;gap:28px;margin-top:28px}
+.story{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;background:var(--bg);border:2px solid var(--ink);padding:clamp(16px,2.5vw,28px)}
+.shots{position:relative;display:block;padding:0 0 8% 0}
+.shots img{display:block;height:auto}
+.shots .dk{width:88%;border:1px solid var(--line)}
+.shots .ph{position:absolute;right:0;bottom:0;width:27%;border:4px solid #111;border-radius:14px}
+.ticks{margin:8px 0 0;padding-left:20px}.ticks li{margin-bottom:6px}
+@media(max-width:820px){.story{grid-template-columns:1fr}}
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
 @media(max-width:820px){.cases{grid-template-columns:1fr}}
 .case{border:2px solid var(--ink);padding:clamp(20px,2.5vw,32px);background:var(--bg)}
@@ -105,7 +113,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
  <a class="brand" href="#top" aria-label="Ascension CRM home">
   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="20" width="8" height="8" fill="var(--conD)"/><rect x="11" y="12" width="8" height="16" fill="var(--con)"/><rect x="20" y="3" width="8" height="25" fill="var(--y)"/></svg>
   Ascension CRM</a>
- <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#work">Work</a><a href="#about">About</a></div>
+ <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#work">Success stories</a><a href="#about">About</a></div>
  <a class="btn y" href="#contact" data-book>Book a free call</a>
 </nav>
 
@@ -157,19 +165,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></section>
 
 <section class="band alt" id="work"><div class="wrap">
- <h2>What the work looks like</h2>
- <p class="lede">Two examples, with client names left out.</p>
- <div class="cases">
-  <article class="case">
-   <span class="mark">Sample plan, December 2026</span>
-   <h3 style="margin-top:12px">A local residential cleaning company</h3>
-   <p>A cleaning company growing by word of mouth, with no website and no Google listing. None of its local competitors published prices, which left an opening.</p>
-   <dl>
-    <dt>Plan</dt><dd>Get Found first: a Google Business Profile, a one-page site with starting-at prices, a local number with texting, and a review kit.</dd>
-    <dt>Next</dt><dd>Get Booked: online quotes and booking, one lead inbox, missed-call text-back and automatic review requests.</dd>
-    <dt>Status</dt><dd>This is the plan we proposed, not a finished result.</dd>
-   </dl>
+ <h2>Customer success stories</h2>
+ <p class="lede">Real sites we've built and launched for small businesses.</p>
+ <div class="stories">
+  <!-- To add a client: copy this article, change the text, images and links, and add a page under success-stories/ -->
+  <article class="story">
+   <a class="shots" href="success-stories/just-n-case/" aria-label="Read the Just N Case story">
+    <img class="dk" src="success-stories/img/jnc-desktop.jpg" width="1264" height="800" loading="lazy" alt="The Just N Case website on a computer: headline, call and quote buttons, and a drawing of a clean living room">
+    <img class="ph" src="success-stories/img/jnc-phone.jpg" width="486" height="830" loading="lazy" alt="The Just N Case website on a phone, with call, text and quote buttons">
+   </a>
+   <div>
+    <span class="mark">Launched December 15, 2026</span>
+    <h3 style="margin-top:12px">Just N Case LLC, house and office cleaning in Bridgeport, West Virginia</h3>
+    <p>A cleaning business growing by word of mouth, with no website. We built its site and launched it on its own domain in about two hours.</p>
+    <ul class="ticks">
+     <li>Mobile-first page with call and text buttons</li>
+     <li>Starting prices and a quote form with a live estimate</li>
+     <li>Its real Google reviews and before-and-after photos</li>
+     <li>English and Spanish</li>
+    </ul>
+    <div class="row"><a class="btn pri" href="success-stories/just-n-case/">Read the story</a><a class="btn" href="https://justncasecleaning.com/" target="_blank" rel="noopener">Visit justncasecleaning.com</a></div>
+   </div>
   </article>
+ </div>
+ <h3 style="margin-top:clamp(36px,5vw,56px)">Earlier CRM work</h3>
+ <div class="cases" style="margin-top:16px">
   <article class="case">
    <span class="mark">Past engagement, 2023 to 2025</span>
    <h3 style="margin-top:12px">CRM rollout for a small government contractor</h3>
