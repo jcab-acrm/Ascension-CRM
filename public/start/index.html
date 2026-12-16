@@ -52,6 +52,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .send{margin-top:30px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .done{border-top:2px solid var(--ink);padding-top:26px}
 .done .check{width:56px;height:56px;border-radius:50%;background:var(--y);display:grid;place-items:center;margin-bottom:18px}
+.book{border:2px solid var(--ink);border-left:8px solid var(--y);padding:22px;margin:30px 0 8px}
+.book .hint{margin-bottom:16px}
+.btn.y{background:var(--y);border-color:var(--y);color:#111;text-decoration:none;display:inline-flex;align-items:center}
+.step2{font-size:24px;margin:36px 0 0}
+#done .btn{margin-top:4px}
 footer{color:var(--soft);font-size:15px;text-align:center;padding:24px 16px 40px}
 [hidden]{display:none!important}
 </style>
@@ -66,9 +71,16 @@ footer{color:var(--soft);font-size:15px;text-align:center;padding:24px 16px 40px
 <div id="intro">
   <div class="bar" aria-hidden="true"></div>
   <h1 data-t="h1">Let's get your project started</h1>
-  <p class="lede" data-t="lede">Thank you for your payment. This form takes about 5 minutes. It gives us your call times, the phone number for your website and photos of your work, so we can start building right after the call.</p>
+  <p class="lede" data-t="lede">Thank you for your payment. This form takes about 5 minutes. First book your kickoff call, then send us the phone number for your website and photos of your work, so we can start building right after the call.</p>
 </div>
 
+<section class="book" aria-labelledby="bookH">
+  <h2 id="bookH" data-t="bookH">Step 1: Book your 30-minute kickoff call</h2>
+  <p class="hint" data-t="bookHint">Pick a time on Johnathan's calendar. It opens in a new tab, so come back here after to finish step 2.</p>
+  <a class="btn y" href="https://calendar.app.google/asyo6BDFqXNDUHds5" target="_blank" rel="noopener" data-t="bookBtn">Book your kickoff call</a>
+</section>
+
+<h2 class="step2" data-t="step2">Step 2: Tell us about your business</h2>
 <form name="intake" method="POST" action="/start/sent.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" id="intake" novalidate>
   <input type="hidden" name="form-name" value="intake">
   <input type="hidden" name="client_link" id="client_link" value="">
@@ -104,37 +116,13 @@ footer{color:var(--soft);font-size:15px;text-align:center;padding:24px 16px 40px
   </fieldset>
 
   <fieldset>
-    <legend><h2 data-t="s3">3. Kickoff call times</h2></legend>
-    <p class="hint" data-t="callHint">Pick three times that work for a 30-minute call. We'll confirm one by email.</p>
-    <div class="f"><label class="l" for="call1" data-t="c1">First choice</label>
-      <input type="datetime-local" id="call1" name="call_time_1" required step="900"></div>
-    <div class="f"><label class="l" for="call2" data-t="c2">Second choice</label>
-      <input type="datetime-local" id="call2" name="call_time_2" required step="900"></div>
-    <div class="f"><label class="l" for="call3" data-t="c3">Third choice</label>
-      <input type="datetime-local" id="call3" name="call_time_3" required step="900"></div>
-    <div class="two">
-      <div class="f"><label class="l" for="tz" data-t="tz">Your time zone</label>
-        <select id="tz" name="time_zone" required>
-          <option value="Eastern (ET)" data-t="tzE">Eastern (ET)</option>
-          <option value="Central (CT)" data-t="tzC">Central (CT)</option>
-          <option value="Mountain (MT)" data-t="tzM">Mountain (MT)</option>
-          <option value="Pacific (PT)" data-t="tzP">Pacific (PT)</option>
-          <option value="Atlantic / Puerto Rico (AST)" data-t="tzA">Atlantic / Puerto Rico (AST)</option>
-          <option value="Other" data-t="tzO">Other</option>
-        </select></div>
-      <div class="f"><label class="l" for="call_more" data-t="more">More times <span class="opt" data-t="optional">(optional)</span></label>
-        <input type="text" id="call_more" name="call_times_more" data-tp="morePh" placeholder="For example: any weekday after 4 PM"></div>
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend><h2 data-t="s4">4. Where you work</h2></legend>
+    <legend><h2 data-t="s4">3. Where you work</h2></legend>
     <div class="f"><label class="l" for="area" data-t="area">Towns or areas you serve</label>
       <textarea id="area" name="service_area" required rows="3" data-tp="areaPh" placeholder="For example: Bridgeport, Clarksburg, Fairmont"></textarea></div>
   </fieldset>
 
   <fieldset>
-    <legend><h2 data-t="s5">5. Photos of your work</h2></legend>
+    <legend><h2 data-t="s5">4. Photos of your work</h2></legend>
     <p class="hint" data-t="photoHint">Up to 10 photos of your best work, before-and-after pairs, your team or your logo. We shrink them on your phone before sending, so this works on mobile data. You can also send them later.</p>
     <div id="smartPick" hidden>
       <label class="pick" for="picker">
@@ -161,7 +149,7 @@ footer{color:var(--soft);font-size:15px;text-align:center;padding:24px 16px 40px
   </fieldset>
 
   <fieldset>
-    <legend><h2 data-t="s6">6. Anything else for your website</h2></legend>
+    <legend><h2 data-t="s6">5. Anything else for your website</h2></legend>
     <div class="f"><label class="l" for="notes" data-t="notes">Services, prices, hours, reviews, social links, or anything you want us to know <span class="opt" data-t="optional">(optional)</span></label>
       <textarea id="notes" name="notes" rows="5"></textarea></div>
   </fieldset>
@@ -176,8 +164,9 @@ footer{color:var(--soft);font-size:15px;text-align:center;padding:24px 16px 40px
 <div class="done" id="done" hidden tabindex="-1">
   <div class="check" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <h1 data-t="doneH">Got it, thank you</h1>
-  <p class="lede" data-t="doneP">We have your call times, phone number and photos. Johnathan will email you within one business day to confirm your kickoff call.</p>
-  <p data-t="doneP2">If you think of something else, just reply to that email.</p>
+  <p class="lede" data-t="doneP">We have your phone number, service area and photos. Your kickoff call confirmation comes by email from Google Calendar.</p>
+  <p data-t="doneP2">Haven't booked yet? Pick a time here:</p>
+  <a class="btn y" href="https://calendar.app.google/asyo6BDFqXNDUHds5" target="_blank" rel="noopener" data-t="bookBtn">Book your kickoff call</a>
 </div>
 </main>
 
@@ -187,20 +176,17 @@ footer{color:var(--soft);font-size:15px;text-align:center;padding:24px 16px 40px
 (function(){
 var T={es:{
 h1:"Empecemos su proyecto",
-lede:"Gracias por su pago. Este formulario toma unos 5 minutos. Nos da sus horarios para la llamada, el teléfono para su sitio web y fotos de su trabajo, para empezar a construir justo después de la llamada.",
+lede:"Gracias por su pago. Este formulario toma unos 5 minutos. Primero reserve su llamada inicial y luego envíenos el teléfono para su sitio web y fotos de su trabajo, para empezar a construir justo después de la llamada.",
 s1:"1. Sus datos",business:"Nombre del negocio",contact:"Su nombre",email:"Correo electrónico",
 s2:"2. Teléfono para su sitio web",phoneHint:"El número al que los clientes deben llamar o escribir. Aparecerá en su sitio.",phone:"Número de teléfono",
 wa:"¿Este número tiene WhatsApp?",yes:"Sí",no:"No",unsure:"No estoy seguro",
-s3:"3. Horarios para la llamada inicial",callHint:"Elija tres horarios para una llamada de 30 minutos. Le confirmaremos uno por correo.",
-c1:"Primera opción",c2:"Segunda opción",c3:"Tercera opción",tz:"Su zona horaria",
-tzE:"Este (ET)",tzC:"Central (CT)",tzM:"Montaña (MT)",tzP:"Pacífico (PT)",tzA:"Atlántico / Puerto Rico (AST)",tzO:"Otra",
-more:"Otros horarios <span class=\"opt\" data-t=\"optional\">(opcional)</span>",optional:"(opcional)",morePh:"Por ejemplo: cualquier día entre semana después de las 4 PM",
-s4:"4. Dónde trabaja",area:"Pueblos o zonas que atiende",areaPh:"Por ejemplo: Carolina, Isla Verde, Condado",
-s5:"5. Fotos de su trabajo",photoHint:"Hasta 10 fotos de sus mejores trabajos, pares de antes y después, su equipo o su logo. Las reducimos en su teléfono antes de enviarlas, así funciona con datos móviles. También puede enviarlas después.",
+s4:"3. Dónde trabaja",area:"Pueblos o zonas que atiende",areaPh:"Por ejemplo: Carolina, Isla Verde, Condado",
+s5:"4. Fotos de su trabajo",photoHint:"Hasta 10 fotos de sus mejores trabajos, pares de antes y después, su equipo o su logo. Las reducimos en su teléfono antes de enviarlas, así funciona con datos móviles. También puede enviarlas después.",
+bookH:"Paso 1: Reserve su llamada inicial de 30 minutos",bookHint:"Elija un horario en el calendario de Johnathan. Se abre en otra pestaña; luego regrese aquí para el paso 2.",bookBtn:"Reserve su llamada inicial",step2:"Paso 2: Cuéntenos sobre su negocio",
 pickBtn:"Agregar fotos",pickSub:"Elija desde su teléfono o computadora",fallbackHint:"Una foto por casilla, 8 MB en total.",
-s6:"6. Algo más para su sitio web",notes:"Servicios, precios, horario, reseñas, redes sociales o lo que quiera que sepamos <span class=\"opt\" data-t=\"optional\">(opcional)</span>",
+s6:"5. Algo más para su sitio web",notes:"Servicios, precios, horario, reseñas, redes sociales o lo que quiera que sepamos <span class=\"opt\" data-t=\"optional\">(opcional)</span>",
 send:"Enviar a Ascension CRM",sendHint:"Solo Johnathan de Ascension CRM ve lo que envía aquí.",
-doneH:"Recibido, gracias",doneP:"Tenemos sus horarios, su teléfono y sus fotos. Johnathan le escribirá dentro de un día hábil para confirmar su llamada inicial.",doneP2:"Si se le ocurre algo más, solo responda a ese correo.",
+doneH:"Recibido, gracias",doneP:"Tenemos su teléfono, su zona de servicio y sus fotos. La confirmación de su llamada inicial le llega por correo desde Google Calendar.",doneP2:"¿Todavía no reservó? Elija un horario aquí:",
 title:"Empiece su proyecto | Ascension CRM",
 eReq:"Complete los campos marcados en rojo.",eSend:"No se pudo enviar. Revise su conexión e intente de nuevo, o escriba a jcaballero@ascension-crm.com.",
 sending:"Enviando…",preparing:"Preparando fotos…",photosOf:"{n} de 10 fotos · {mb} MB de 7 MB",tooMany:"Máximo 10 fotos. Se agregaron las primeras.",tooBig:"Las fotos pasan de 7 MB. Quite algunas para poder enviar.",noRead:"No se pudo leer esta foto",remove:"Quitar foto",langBtn:"English"
@@ -223,11 +209,6 @@ var client=(q.get("client")||"").slice(0,120),who=(q.get("name")||"").slice(0,80
 document.getElementById("client_link").value=client;
 if(client)document.getElementById("business").value=client;
 if(who)document.getElementById("contact_name").value=who;
-
-try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||"",m={"America/New_York":0,"America/Detroit":0,"America/Indiana/Indianapolis":0,"America/Chicago":1,"America/Denver":2,"America/Phoenix":2,"America/Los_Angeles":3,"America/Puerto_Rico":4};
-  if(z in m)document.getElementById("tz").selectedIndex=m[z];}catch(e){}
-var now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());var min=now.toISOString().slice(0,10)+"T00:00";
-["call1","call2","call3"].forEach(function(id){document.getElementById(id).min=min});
 
 // Photos: shrink in the browser so 10 fit in Netlify's ~8 MB per submission
 var LIMIT=7*1024*1024,MAXN=10,MAXSIDE=1600,items=[];
