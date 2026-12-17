@@ -56,6 +56,7 @@ export default async (req) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { error: "Please enter a valid email so Stripe can send your receipt." });
   const name = clip(body.name, 200);
   if (!name) return json(400, { error: "Please enter your name." });
+  if (body.agreed !== true) return json(400, { error: "Please check the box to agree to the terms of service and refund policy." });
 
   const total = picked.reduce((s, p) => s + PACKAGES[p].price, 0);
   const deposit = picked.reduce((s, p) => s + PACKAGES[p].price / 2, 0);
@@ -69,6 +70,7 @@ export default async (req) => {
     care_plan: CARE[careKey].name,
     care_monthly: CARE[careKey].monthly ? usd(CARE[careKey].monthly) : "0",
     contact_name: name,
+    agreed_to_terms: "yes",
   };
 
   try {
@@ -99,7 +101,7 @@ export default async (req) => {
       custom_text: {
         submit: {
           message: `This is the 50% deposit. The ${usd(total - deposit)} balance is due at launch.` +
-            (CARE[careKey].monthly ? ` ${CARE[careKey].name} (${usd(CARE[careKey].monthly)} a month) starts the month after launch and isn't charged today.` : ""),
+            (CARE[careKey].monthly ? ` ${CARE[careKey].name} (${usd(CARE[careKey].monthly)} a month) starts the month after launch, is month to month with cancel anytime, and isn't charged today.` : ""),
         },
       },
       success_url: `${site}/clients/mig/thanks.html?session_id={CHECKOUT_SESSION_ID}`,

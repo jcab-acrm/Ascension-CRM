@@ -6,7 +6,7 @@ import Stripe from "stripe";
 export const QUICK_START = {
   name: "Quick Start website",
   list: 34900, // cents
-  offer: 17450, // cents, 50% off for new clients
+  offer: 17450, // cents, launch price for new clients
   offerEnds: "2027-01-01T05:00:00Z", // Dec 31, 2026, 11:59 PM Eastern
   desc: "One-page website with your services, towns and starting prices, a quote request form, your own .com domain for the first year, and your Google review link with a QR card. Live in about 5 business days.",
 };
@@ -36,13 +36,16 @@ export default async (req) => {
   const business = clip(body.business, 200);
   if (!business) return json(400, { error: "Please enter your business name." });
 
+  if (body.agreed !== true) return json(400, { error: "Please check the box to agree to the terms of service and refund policy." });
+
   const { onOffer, amount } = priceNow();
   const site = process.env.URL || new URL(req.url).origin;
   const meta = {
     package: QUICK_START.name,
     price_paid: usd(amount),
     list_price: usd(QUICK_START.list),
-    offer: onOffer ? "New-client offer, 50% off (ends Dec 31, 2026)" : "none",
+    offer: onOffer ? "Launch price for new clients (ends Dec 31, 2026)" : "none",
+    agreed_to_terms: "yes",
     business,
     contact_name: name,
   };
@@ -65,8 +68,8 @@ export default async (req) => {
           currency: "usd",
           unit_amount: amount,
           product_data: {
-            name: onOffer ? `${QUICK_START.name}: new-client offer, 50% off` : QUICK_START.name,
-            description: (onOffer ? `Regularly ${usd(QUICK_START.list)}. ` : "") + QUICK_START.desc,
+            name: onOffer ? `${QUICK_START.name}: launch price` : QUICK_START.name,
+            description: (onOffer ? `Launch price for new clients through Dec 31, 2026. ` : "") + QUICK_START.desc,
           },
         },
       }],

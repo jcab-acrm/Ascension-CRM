@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quick Start website, 50% off for new clients | Ascension CRM</title>
-<meta name="description" content="A one-page website, quote form, your own .com domain and a Google review kit, live in about 5 business days. New clients pay $174.50 instead of $349 through December 31, 2026.">
-<meta property="og:title" content="Quick Start website: 50% off for new clients through Dec 31">
+<title>Quick Start website, launch price for new clients | Ascension CRM</title>
+<meta name="description" content="A one-page website, quote form, your own .com domain and a Google review kit, live in about 5 business days. Launch price for new clients: $174.50 through December 31, 2026, then $349.">
+<meta property="og:title" content="Quick Start website: launch price for new clients through Dec 31">
 <meta property="og:description" content="One-page website, quote form, your own .com domain and a Google review kit, live in about 5 business days.">
 <meta property="og:type" content="website">
-<meta name="claude:search" content="An offer page from a small-business consulting firm for a starter website package. Visitors read what's included, see the discounted price with a countdown to the end of the offer, and pay online through a secure payment page. White and black minimal studio look with navy and a thin yellow accent; like an agency's product or checkout page.">
+<meta name="claude:search" content="An offer page from a small-business consulting firm for a starter website package. Visitors read what's included, see the launch price with a countdown to the date it ends, and pay online through a secure payment page. White and black minimal studio look with navy and a thin yellow accent; like an agency's product or checkout page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +59,8 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}
 input{font:16px "Hanken Grotesk",sans-serif;padding:11px 12px;border:2px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
 input:focus{border-color:var(--ink)}
 .small{font-size:15px;color:var(--soft)}
+.agree{display:flex!important;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;color:var(--ink)}
+.agree input{width:20px!important;height:20px;min-height:0!important;padding:0;margin:2px 0 0;flex:none;accent-color:var(--ink)}
 .msg{font-weight:600;min-height:1em}.msg.err{color:var(--err)}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--soft);font-size:15px}
@@ -100,17 +102,17 @@ footer{border-top:0;text-align:center}footer .wrap{justify-content:center;flex-d
 
 <header class="band hero"><div class="wrap">
  <div>
-  <span class="eyebrow" data-offer>New-client offer</span>
+  <span class="eyebrow" data-offer>Launch price</span>
   <h1>Quick Start: your business online in about a week</h1>
   <p class="lede">A clean one-page website, a quote form that emails you, your own .com domain and a Google review kit. Built for you, in your name, so customers can find you and reach you.</p>
   <div class="row"><a class="btn pri" href="#pay" data-cta>Get started</a><a class="btn" href="#included">See what's included</a></div>
  </div>
  <div class="card" aria-live="polite">
-  <span class="badge" data-offer>50% off · new clients</span>
+  <span class="badge" data-offer>Launch price · new clients</span>
   <h2 style="font-size:24px;margin:0">Quick Start</h2>
-  <div class="price"><span data-price>$174.50</span><s data-offer aria-label="regular price $349">$349</s></div>
+  <div class="price"><span data-price>$174.50</span></div>
   <div class="meta">One time · live in about 5 business days</div>
-  <div class="ends" data-offer>Offer ends <b>December 31 at 11:59 PM Eastern</b><span data-left></span></div>
+  <div class="ends" data-offer>Launch price through <b>December 31 at 11:59 PM Eastern</b>, then $349<span data-left></span></div>
   <div class="meta" data-offer>For businesses new to Ascension CRM, one per business.</div>
  </div>
 </div></header>
@@ -142,8 +144,8 @@ footer{border-top:0;text-align:center}footer .wrap{justify-content:center;flex-d
  <div>
   <h2>Get started</h2>
   <div class="sum" aria-live="polite">
-   <div class="r"><span>Quick Start website</span><span data-list>$349</span></div>
-   <div class="r sub" data-offer><span>New-client offer, 50% off</span><span data-save>−$174.50</span></div>
+   <div class="r"><span>Quick Start website</span><span data-price>$174.50</span></div>
+   <div class="r sub" data-offer><span>Launch price for new clients, through Dec 31</span><span></span></div>
    <div class="r big"><span>Due today</span><span data-price>$174.50</span></div>
   </div>
   <p class="small" style="margin-top:14px">Paid in full today. If you cancel before your kickoff call, you get a full refund. Optional Care plans start at $149 a month after launch, only if you want one.</p>
@@ -152,10 +154,11 @@ footer{border-top:0;text-align:center}footer .wrap{justify-content:center;flex-d
   <label>Your name <input id="nm" name="name" autocomplete="name" required></label>
   <label>Business name <input id="bz" name="business" autocomplete="organization" required></label>
   <label>Email for the receipt <input id="em" name="email" type="email" autocomplete="email" required></label>
+  <label class="agree"><input type="checkbox" id="agree" required><span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">terms of service</a> and <a href="/refunds.html" target="_blank" rel="noopener">refund policy</a>. I'm paying in full today, with a full refund if I cancel before the kickoff call.</span></label>
   <button class="btn pri" id="go" type="submit">Pay $174.50</button>
   <div class="msg" id="msg" role="status"></div>
   <p class="small">You'll pay on Stripe's secure page, and Stripe emails your receipt. We never see your full card details.</p>
-  <p class="small">Paying means you accept our <a href="/terms.html">terms of service</a> and <a href="/refunds.html">refund policy</a>. Questions first? <a href="/#contact">Book a free call</a>.</p>
+  <p class="small">Questions first? <a href="/#contact">Book a free call</a>.</p>
  </form>
 </div></section>
 
@@ -198,10 +201,11 @@ footer{border-top:0;text-align:center}footer .wrap{justify-content:center;flex-d
     if (!name) { msg.className = "msg err"; msg.textContent = "Please enter your name."; $("#nm").focus(); return; }
     if (!business) { msg.className = "msg err"; msg.textContent = "Please enter your business name."; $("#bz").focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = "msg err"; msg.textContent = "Please enter a valid email so Stripe can send your receipt."; $("#em").focus(); return; }
+    if (!$("#agree").checked) { msg.className = "msg err"; msg.textContent = "Please check the box to agree to the terms of service and refund policy."; $("#agree").focus(); return; }
     if (PREVIEW) { msg.textContent = "Preview only: on the live page this button opens Stripe's secure payment page."; return; }
     btn.disabled = true; btn.textContent = "Opening secure payment…";
     try {
-      const r = await fetch("/api/quickstart-checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name, business, email }) });
+      const r = await fetch("/api/quickstart-checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name, business, email, agreed: true }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) { location.href = d.url; return; }
       throw new Error(d.error || "We couldn't open the payment page. Please try again.");

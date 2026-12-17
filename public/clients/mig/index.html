@@ -72,6 +72,8 @@ input.t:focus-visible{outline:3px solid var(--yD);outline-offset:1px;border-colo
 .btn:focus-visible{outline:3px solid var(--yD);outline-offset:2px}
 .msg{min-height:24px;margin-top:10px;font-size:15px}.msg.err{color:var(--err)}
 .small{font-size:14.5px;color:var(--soft)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);margin:4px 0 14px;cursor:pointer}
+.agree input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
 ol.next{margin:14px 0 0;padding-left:22px}ol.next li{margin-bottom:8px}
 .pv{display:flex;gap:16px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--ink);padding:22px;margin-top:22px;box-shadow:inset 6px 0 0 var(--y)}
 .txt{background:none;border:0;font:600 15px "Hanken Grotesk",sans-serif;color:var(--soft);text-decoration:underline;cursor:pointer;padding:10px 0;margin-top:14px;min-height:44px}
@@ -320,7 +322,7 @@ footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-betw
     </div>
 
     <h2 style="margin-top:44px">2. Add monthly care (optional)</h2>
-    <p class="soft">Care starts the month after launch and continues until you cancel. It isn't charged today.</p>
+    <p class="soft">Care starts the month after launch and is month to month: you can cancel anytime. It isn't charged today.</p>
     <div class="care">
       <label class="card">
         <input type="radio" name="care" value="none" data-price="0" data-name="" checked>
@@ -356,10 +358,11 @@ footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-betw
     <form id="f" novalidate>
       <div class="field"><label class="f" for="nm">Your name</label><input class="t" id="nm" name="name" autocomplete="name" required></div>
       <div class="field"><label class="f" for="em">Email for the receipt</label><input class="t" id="em" name="email" type="email" autocomplete="email" required></div>
+      <label class="agree"><input type="checkbox" id="agree" required><span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">terms of service</a> and <a href="/refunds.html" target="_blank" rel="noopener">refund policy</a>. Today I pay a 50% deposit; the balance is due at launch, and the deposit is refunded in full if I cancel before kickoff.</span></label>
       <button class="btn" id="go" type="submit" disabled>Pick a package to continue</button>
       <div class="msg" id="msg" role="status"></div>
       <p class="small">You'll pay on Stripe's secure page by card or bank account, and Stripe emails your receipt. We never see your full card details.</p>
-      <p class="small">Paying the deposit means you accept our <a href="/terms.html">terms of service</a> and <a href="/refunds.html">refund policy</a>. A signed proposal takes priority where they differ. If you cancel before kickoff, the deposit is refunded in full.</p>
+      <p class="small">A signed proposal takes priority over the terms where they differ.</p>
       <h3 style="margin-top:22px;font-size:19px">What happens next</h3>
       <ol class="next small">
         <li>We confirm your start date within one business day.</li>
@@ -421,10 +424,11 @@ footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-betw
     if (!pk.length) return;
     if (!name) { msg.className = "msg err"; msg.textContent = "Please enter your name."; $("#nm").focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = "msg err"; msg.textContent = "Please enter a valid email so Stripe can send your receipt."; $("#em").focus(); return; }
+    if (!$("#agree").checked) { msg.className = "msg err"; msg.textContent = "Please check the box to agree to the terms of service and refund policy."; $("#agree").focus(); return; }
     if (PREVIEW) { msg.textContent = "Preview only: on the live page this button opens Stripe's secure payment page."; return; }
     btn.disabled = true; const label = btn.textContent; btn.textContent = "Opening secure payment…";
     try {
-      const r = await fetch("/api/mig-checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ packages: pk.map((x) => x.v), care: care.v, name, email }) });
+      const r = await fetch("/api/mig-checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ packages: pk.map((x) => x.v), care: care.v, name, email, agreed: true }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) { location.href = d.url; return; }
       throw new Error(d.error || "We couldn't open the payment page. Please try again.");
