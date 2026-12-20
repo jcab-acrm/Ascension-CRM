@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3E%3Crect x=%272%27 y=%2720%27 width=%278%27 height=%278%27 fill=%27%23b9b9b3%27/%3E%3Crect x=%2711%27 y=%2712%27 width=%278%27 height=%2716%27 fill=%27%23d8d8d4%27/%3E%3Crect x=%2720%27 y=%273%27 width=%278%27 height=%2725%27 fill=%27%23ffe600%27/%3E%3C/svg%3E">
+<title>Automation for Airbnb hosts | Ascension CRM</title>
+<meta name="description" content="How Ascension CRM automates the day-to-day of an Airbnb, using Laguna Breeze in San Juan, Puerto Rico as the example. Routine work runs on its own, and the host approves anything that reaches a guest.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f0ec);--soft:light-dark(#55554f,#b5b4ad);--line:light-dark(#e3e3df,#33332f);--con:light-dark(#d8d8d4,#3a3a36);--panel:light-dark(#f3f3f0,#222220);--y:#ffe600}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .b{font-weight:800;font-size:19px;text-decoration:none}
+.btn{font:600 16px "Hanken Grotesk",sans-serif;min-height:44px;padding:10px 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:4px}
+.btn.y{background:var(--y);border-color:var(--y);color:#111}.btn.pri{background:var(--ink);color:var(--bg)}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.alt{background:var(--panel)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:10px 0 14px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 14px}
+p{max-width:66ch;margin:0 0 12px}
+.lede{font-size:19px;color:var(--soft)}
+.mark{display:inline-block;background:var(--con);font-size:14px;font-weight:600;padding:3px 10px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);margin-top:28px}
+.facts div{padding:18px 20px}.facts div+div{border-left:2px solid var(--ink)}
+.facts b{display:block;font-size:clamp(28px,4vw,40px);line-height:1.05}
+.facts span{color:var(--soft)}
+@media(max-width:700px){.facts{grid-template-columns:1fr}.facts div+div{border-left:0;border-top:2px solid var(--ink)}}
+.shots{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:28px}
+.shots img,figure img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.shots .ph{border:4px solid #111;border-radius:16px}
+figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:8px}
+@media(max-width:700px){.shots{grid-template-columns:1fr}.shots .ph{max-width:260px}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px}
+.tl{list-style:none;padding:0;border-left:3px solid var(--ink)}
+.tl li{position:relative;padding:0 0 14px 18px}
+.tl li::before{content:"";position:absolute;left:-8px;top:8px;width:13px;height:13px;background:var(--y);border:2px solid var(--ink);border-radius:50%}
+.tl b{display:inline-block;min-width:5.2em}
+footer{border-top:2px solid var(--ink);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+</style>
+<style id="theme-mig">
+/* Shared Tesla-inspired look: blue and light-gray buttons, lighter headings, soft inputs */
+:root{--blue:#3e6ae1;--blueD:#3457b1;--gbtn:light-dark(#f4f4f4,#393c41);--gbtnT:light-dark(#393c41,#f4f4f4)}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:500!important;letter-spacing:-.01em}
+.btn{font-weight:500!important;font-size:14px!important;border:0!important;border-radius:4px!important;background:var(--gbtn)!important;color:var(--gbtnT)!important;min-height:40px;transition:background .2s,box-shadow .2s}
+.btn:hover{box-shadow:inset 0 0 0 2px light-dark(#d0d1d2,#5c5e62)}
+.btn.pri,.btn.y{background:var(--blue)!important;color:#fff!important}
+.btn.pri:hover,.btn.y:hover{background:var(--blueD)!important;box-shadow:none}
+input,select,textarea{border-radius:4px!important}
+.facts{border:0!important;border-top:1px solid light-dark(#e2e3e3,#393c41)!important;gap:24px!important}
+.facts div{padding:16px 0 0!important;border:0!important}
+footer{border-top:1px solid light-dark(#e2e3e3,#393c41)!important}
+</style>
+<style id="hosts">
+.hero2{text-align:center;padding-block:clamp(72px,11vw,140px) clamp(40px,6vw,72px)}
+.hero2 h1{font-size:clamp(34px,5vw,54px);max-width:18ch;margin:12px auto 16px}
+.hero2 .lede{margin:0 auto}
+.hero2 .row{justify-content:center}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#3e6ae1}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:44px auto 0;text-align:center}
+.nums div{padding:0 12px}.nums div+div{border-left:1px solid var(--line)}
+.nums b{display:block;font-size:clamp(30px,4.4vw,48px);font-weight:500;line-height:1.1}
+.nums span{font-size:14px;color:var(--soft)}
+.src{font-size:13px;color:var(--soft);max-width:70ch;margin:20px auto 0;text-align:center}
+@media(max-width:700px){.nums{grid-template-columns:1fr;gap:24px}.nums div+div{border-left:0}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.cards>div{background:var(--bg);border-radius:8px;padding:28px 24px}
+.cards h3{font-size:20px;margin:0 0 6px}
+.cards p{color:var(--soft);margin:0}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+h2.c,.c{text-align:center;margin-inline:auto}
+.flow{list-style:none;padding:0;margin:36px auto 0;max-width:820px;display:grid;gap:0}
+.flow li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.flow li:last-child{border-bottom:1px solid var(--line)}
+.flow b{font-weight:500}.flow span{color:var(--soft)}
+.flow em{font-style:normal;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:light-dark(#eef2fd,#24304d);color:#3e6ae1;white-space:nowrap}
+.flow em.you{background:light-dark(#f4f4f4,#393c41);color:var(--ink)}
+@media(max-width:600px){.flow li{grid-template-columns:1fr auto}.flow li>b{grid-column:1/-1}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.chips span{background:var(--panel);border-radius:4px;padding:6px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<nav><a class="b" href="/">Ascension CRM</a><span class="row" style="margin:0"><a class="btn" href="/#work">Success stories</a><a class="btn y" href="/?need=airbnb#contact">Get this for my listing</a></span></nav>
+
+<header class="band hero2"><div class="wrap">
+ <span class="kicker">Use case · Airbnb hosts</span>
+ <h1>Stop losing guests while you're away from your phone</h1>
+ <p class="lede">Inquiries come in while you're at work, driving or asleep, and a guest who waits too long books somewhere else. We set up your listing so every inquiry gets a reply right away and the full answer is drafted from your listing details, ready for you to send with one tap. Pre-approvals and special offers stay your call.</p>
+ <p class="lede">Built and tested on Laguna Breeze, a 3-bedroom Airbnb in San Juan, Puerto Rico that our founder hosts himself.</p>
+ <div class="row"><a class="btn pri" href="/?need=airbnb#contact">Get this for my listing</a><a class="btn" href="#flow">See a stay, step by step</a></div>
+ <div class="nums">
+  <div><b>0.90%</b><span>conversion, vs about 0.55% for similar listings</span></div>
+  <div><b>54.8%</b><span>occupancy, vs 37.3% for similar listings</span></div>
+  <div><b>41%</b><span>of searches showed it on page 1</span></div>
+ </div>
+ <p class="src">Laguna Breeze's own numbers from Airbnb's host insights for October 25 to November 24, 2026. They reflect pricing, photos and listing work as well as automation, and every listing is different.</p>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+ <h2 class="c">What runs on its own</h2>
+ <p class="lede c">The routine work a host repeats for every stay.</p>
+ <div class="cards">
+  <div><h3>Instant first reply</h3><p>Every new inquiry gets an automatic reply right away, so the guest knows you've seen it while you finish what you're doing.</p></div>
+  <div><h3>Answers drafted for you</h3><p>The full answer is written from your listing, house rules and calendar. You read it and send it in one tap, or choose to let replies go out on their own.</p></div>
+  <div><h3>Team alerts</h3><p>New bookings, cancellations, date changes and guest messages post to a shared Slack channel the cleaning team reads, so no turnover gets missed.</p></div>
+  <div><h3>Review alerts</h3><p>Each new guest review posts to the team with its ratings, so everyone sees what guests noticed.</p></div>
+  <div><h3>Morning digest</h3><p>One email each morning with the day ahead for the host and the team, plus a daily pricing brief.</p></div>
+  <div><h3>Smart pricing</h3><p>Dynamic pricing in AirDNA, checked against a hand-picked set of comparable listings nearby.</p></div>
+  <div><h3>Weekly search check</h3><p>Every Monday, a logged-out Airbnb search shows where the listing ranks next to nearby listings for upcoming dates.</p></div>
+  <div><h3>Smart lock check</h3><p>A weekly check of the door lock's battery that messages only the host when it runs low.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+ <h2 class="c">A stay, step by step</h2>
+ <p class="lede c">Blue steps run on their own. Gray steps are drafted for the host and go out only when he approves.</p>
+ <ol class="flow">
+  <li><b>Inquiry</b><span>The guest gets an automatic reply right away.</span><em>Automatic</em></li>
+  <li><b>Answer</b><span>A full answer is drafted from the listing details. Pre-approvals stay with the host.</span><em class="you">Host approves</em></li>
+  <li><b>Booking</b><span>The booking posts to the team channel with the dates and party size.</span><em>Automatic</em></li>
+  <li><b>Guest names</b><span>The guest list for the building's front desk is drafted in Spanish from the guest's messages.</span><em class="you">Host approves</em></li>
+  <li><b>Before arrival</b><span>An arrival reminder is drafted for the guest about a day before check-in.</span><em class="you">Host approves</em></li>
+  <li><b>During the stay</b><span>Guest messages and urgent issues post to the team channel as they come in.</span><em>Automatic</em></li>
+  <li><b>Checkout</b><span>Checkout and turnover details reach the cleaning team.</span><em>Automatic</em></li>
+  <li><b>Review</b><span>A personal review of the guest is drafted from the stay.</span><em class="you">Host approves</em></li>
+  <li><b>Listing</b><span>Title, photo and description changes are suggested with the reason behind each.</span><em class="you">Host approves</em></li>
+ </ol>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+ <h2 class="c">Built on tools hosts already use</h2>
+ <p class="lede c">Set up in your accounts, so you own everything.</p>
+ <div class="chips"><span>Hospitable</span><span>Airbnb</span><span>Slack</span><span>Zapier</span><span>AirDNA</span><span>Gmail</span><span>Claude</span></div>
+</div></section>
+
+<section class="band"><div class="wrap" style="text-align:center">
+ <h2 class="c">Want this for your listing?</h2>
+ <p class="lede c">We scope it on a free 30-minute call and send a fixed quote. Start with the alerts and add the rest when you're ready.</p>
+ <div class="row" style="justify-content:center"><a class="btn y" href="/?need=airbnb#contact">Get this for my listing</a><a class="btn" href="/#services">See packages and prices</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+ <span>© 2026 Ascension Marketing Solutions LLC, doing business as Ascension CRM · Fredericksburg, Virginia · jcaballero@ascension-crm.com · (804) 223-4480</span>
+ <span><a href="/terms.html">Terms</a> · <a href="/refunds.html">Refunds</a> · <a href="/privacy.html">Privacy</a></span>
+</div></footer>
+</body>
+</html>
