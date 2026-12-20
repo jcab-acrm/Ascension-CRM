@@ -436,7 +436,7 @@ footer .fl{justify-content:center}
  <form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="cf">
   <input type="hidden" name="form-name" value="contact">
   <p hidden><label>Leave this empty if you are human <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-  <div class="picked" id="picked" hidden><b id="pk-name"></b><span id="pk-price"></span><button type="button" id="pk-clear">Change</button><span style="flex-basis:100%">No payment now. We'll reply to confirm the details and how to pay the 50% deposit.</span></div>
+  <div class="picked" id="picked" hidden><b id="pk-name"></b><span id="pk-price"></span><button type="button" id="pk-clear">Change</button><span style="flex-basis:100%">No payment now. We'll reply to confirm the details<span id="pk-deposit" hidden> and how to pay the 50% deposit</span>.</span></div>
   <label>Your name <input id="f-name" name="name" required autocomplete="name"></label>
   <label>Business name <input id="f-biz" name="business" autocomplete="organization"></label>
   <label>Email <input id="f-email" name="email" type="email" required autocomplete="email"></label>
@@ -511,9 +511,15 @@ for (const a of document.querySelectorAll("[data-audit]")) a.addEventListener("c
 
 // Package Choose buttons: select the package in the request form and show it above the fields
 function showPick() {
-  const v = $("f-need").value, b = [...document.querySelectorAll("[data-pick]")].find(x => x.dataset.pick === v);
-  $("picked").hidden = !b;
-  if (b) { $("pk-name").textContent = v.replace(/ (package|plan)$/, ""); $("pk-price").textContent = b.dataset.price || ""; }
+  const v = $("f-need").value;
+  const matches = [...document.querySelectorAll("[data-pick]")].filter(x => x.dataset.pick === v);
+  $("picked").hidden = !matches.length;
+  $("pk-deposit").hidden = !["Get Found package", "Get Booked package"].includes(v);
+  if (!matches.length) return;
+  $("pk-name").textContent = v.replace(/ (package|plan)$/, "");
+  // Repeated links may omit the price. Never choose between conflicting prices by DOM order.
+  const prices = new Set(matches.map(x => x.dataset.price?.trim()).filter(Boolean));
+  $("pk-price").textContent = prices.size === 1 ? [...prices][0] : "";
 }
 for (const b of document.querySelectorAll("[data-pick]")) b.addEventListener("click", () => {
   const s = $("f-need"), v = b.dataset.pick;
