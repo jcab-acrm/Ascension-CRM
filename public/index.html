@@ -189,11 +189,38 @@ nav .links a:hover,.nl:hover{background:light-dark(rgba(0,0,0,.06),rgba(255,255,
 .q3 p{color:var(--soft);margin:0}
 @media(max-width:820px){.q3{grid-template-columns:1fr}.q3 li{padding:24px 22px}.qn{font-size:44px;margin-bottom:12px}}
 /* Airbnb hosts */
-.hosts{text-align:center}
-.hosts .lede{margin-inline:auto}
 .kicker{display:block;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
-.hosts .spec{grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px}
-@media(max-width:600px){.hosts .spec{grid-template-columns:1fr;row-gap:20px}.hosts .spec li+li{border-left:0}}
+.hosts{--accent:light-dark(var(--blueD),#9dbaff)}
+.host-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,5vw,72px)}
+.hosts h2{text-align:left;font-size:clamp(36px,4vw,48px);line-height:1.08;margin-bottom:18px}
+.hosts h2 span{display:block;color:var(--accent)}
+.hosts .row{justify-content:flex-start}
+.host-demo{padding:clamp(16px,2.2vw,28px);background:var(--panel);border:1px solid var(--line);border-radius:12px;display:grid;gap:14px;font-size:15px;line-height:1.45}
+.host-demo header,.host-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.host-demo small{display:block;color:var(--soft);font-size:13px;margin-bottom:4px}
+.host-demo p{margin:0}
+.host-chat{display:grid;gap:12px}
+.host-chat>div{padding:12px 16px;background:var(--bg);border-radius:10px 10px 10px 2px;justify-self:start;max-width:92%}
+.host-chat .host-auto{background:var(--blueD);color:white;justify-self:end;border-radius:10px 10px 2px 10px}
+.host-auto small{color:inherit}
+.host-chat .host-draft{border-left:3px solid var(--blue);border-radius:4px;max-width:100%;width:100%}
+.host-draft small,.hosts .kicker,.hosts .spec b{color:var(--accent)}
+.host-actions button:last-child{font:inherit;font-size:14px;background:none;border:0;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.host-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.host-proof{text-align:center;margin-top:clamp(36px,5vw,64px);padding-top:36px;border-top:1px solid var(--line)}
+.host-proof p{margin-inline:auto;color:var(--soft)}
+.hosts .spec{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px}
+.hosts .spec b{font-size:clamp(28px,3vw,38px);line-height:1.2}
+.hosts .spec strong{font-weight:500}
+.host-proof .where{max-width:86ch}
+@media(max-width:820px){.host-grid{grid-template-columns:1fr}.host-demo{max-width:560px;width:100%;justify-self:center}}
+@media(max-width:600px){.hosts .spec{grid-template-columns:1fr;row-gap:20px}.hosts .spec li+li{border-left:0}.hosts .row .btn{flex:1 0 100%}}
+@media(prefers-reduced-motion:no-preference){
+ .host-chat.play>div{animation:host-in .35s ease-out backwards}
+ .host-chat.play>div:nth-child(2){animation-delay:.45s}
+ .host-chat.play>div:last-child{animation-delay:.95s}
+ @keyframes host-in{from{opacity:0;transform:translateY(7px)}}
+}
 /* intro + spec row */
 .intro{text-align:center;padding-block:clamp(40px,7vw,88px)}
 .intro .lede{text-align:center;margin:0 auto}
@@ -406,17 +433,93 @@ footer .fl{justify-content:center}
 </div></section>
 
 <section class="band hosts" id="hosts"><div class="wrap">
- <span class="kicker">For Airbnb hosts</span>
- <h2>Stop losing guests while you're away from your phone</h2>
- <p class="lede">Every inquiry gets a reply right away, the full answer is drafted for you to send in one tap, and your cleaning team hears about every booking. You still approve anything a guest, a reviewer or your building sees.</p>
- <ul class="spec">
-  <li><b>0.90%</b><span>conversion, vs about 0.55% for similar listings</span></li>
-  <li><b>54.8%</b><span>occupancy, vs 37.3% for similar listings</span></li>
-  <li><b>41%</b><span>of searches showed it on page 1</span></li>
- </ul>
- <p class="where">Laguna Breeze, our founder's own 3-bedroom Airbnb in San Juan. Airbnb host insights, October 25 to November 24, 2026. Pricing, photos and listing work count too, and every listing is different.</p>
- <div class="row" style="margin-top:28px"><a class="btn pri" href="#contact" data-pick="Airbnb host automation" data-price="Priced by scope after a free call">Get this for my listing</a><a class="btn" href="airbnb-hosts/">See how it works</a></div>
+ <div class="host-grid">
+  <div>
+   <span class="kicker">For Airbnb hosts</span>
+   <h2>Guests text late. <span>Sleep anyway.</span></h2>
+   <p class="lede">Every inquiry gets an instant acknowledgment. You get a reply drafted from your listing details, ready to approve in one tap. When a guest books, your cleaning team gets an alert.</p>
+   <div class="row"><a class="btn pri" href="#contact" data-pick="Airbnb host automation" data-price="Priced by scope after a free call">Automate my Airbnb</a><a class="btn" href="airbnb-hosts/">See how it works</a></div>
+  </div>
+  <div class="host-demo" role="group" aria-label="Guest reply simulation">
+   <header><strong>Try a guest inquiry</strong><small>Demo only · Nothing is sent</small></header>
+   <div class="host-chat" aria-live="polite" aria-atomic="true">
+    <div><small>Maya · 11:48 PM</small><p>We’re renting a car next month. Is parking included?</p></div>
+    <div class="host-auto"><small>✓ Automatic reply</small><p>Thanks, Maya! I’ll check the details and get back to you.</p></div>
+    <div class="host-draft"><small>Draft for your approval</small><p>Yes! Your stay includes one assigned parking space.</p></div>
+   </div>
+   <div class="host-actions" hidden>
+    <button type="button" class="btn pri">Approve reply</button>
+    <button type="button">Try another question</button>
+   </div>
+  </div>
+ </div>
+ <div class="host-proof">
+  <h3>Built for our own Airbnb, Laguna Breeze</h3>
+  <p>Our founder runs a three-bedroom rental in Puerto Rico from Virginia. We built this workflow to keep guests and cleaners in the loop from over 1,500 miles away.</p>
+  <ul class="spec">
+   <li><b>≈64%</b><strong>Higher booking conversion</strong><span>0.90% vs. about 0.55%</span></li>
+   <li><b>47%</b><strong>Higher occupancy</strong><span>54.8% vs. 37.3%</span></li>
+   <li><b>2 in 5</b><strong>Searches showed us on page one</strong><span>41% of searches</span></li>
+  </ul>
+  <p class="where">Airbnb Host Insights, Oct 25–Nov 24, 2026. Conversion and occupancy are compared with similar listings. Pricing, photos and listing quality also affect results.</p>
+ </div>
 </div></section>
+<script>
+(() => {
+ const demo = document.querySelector('#hosts .host-demo');
+ const chat = demo.querySelector('.host-chat');
+ const [question, , answer] = chat.querySelectorAll('p');
+ const status = chat.querySelector('.host-draft small');
+ const actions = demo.querySelector('.host-actions');
+ const [approve, next] = actions.querySelectorAll('button');
+ const examples = [
+  [question.textContent, answer.textContent],
+  ['I’ll be working remotely. Is there a desk?', 'Yes, there’s a dedicated workspace and Wi-Fi in the apartment.'],
+  ['Can we do laundry during our stay?', 'Yes! There’s a washer and dryer in the apartment.']
+ ];
+ let index = 0;
+ const draft = status.textContent;
+ function play() {
+  chat.classList.remove('play');
+  void chat.offsetWidth;
+  chat.classList.add('play');
+ }
+ function reset() {
+  step = 0;
+  question.textContent = examples[index][0];
+  answer.textContent = examples[index][1];
+  status.textContent = draft;
+  approve.textContent = 'Approve reply';
+  play();
+ }
+ next.onclick = () => {
+  index = (index + 1) % examples.length;
+  reset();
+ };
+ let step = 0;
+ approve.onclick = () => {
+  if (step === 2) return reset();
+  if (++step === 1) {
+   status.textContent = '✓ Reply approved · Demo';
+   approve.textContent = 'Simulate booking';
+  } else {
+   status.textContent = '✓ Booking confirmed · Demo';
+   answer.textContent = 'Slack alert to the cleaning team: Maya booked Laguna Breeze. Please plan for a Friday turnover after checkout.';
+   approve.textContent = 'Replay demo';
+  }
+ };
+ actions.hidden = false;
+ if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+   if (entries.some(entry => entry.isIntersecting)) {
+    observer.disconnect();
+    play();
+   }
+  }, {threshold:0.35});
+  observer.observe(chat);
+ }
+})();
+</script>
 
 <section class="band alt" id="about"><div class="wrap about">
  <div>
