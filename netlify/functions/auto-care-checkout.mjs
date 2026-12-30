@@ -7,7 +7,7 @@ export const ITEMS = {
   start: {
     name: "Inspection page and alignment page",
     price: 11800, // cents
-    desc: "State inspection page, alignment and tire page, and small fixes to details that are out of date online.",
+    desc: "State inspection page, alignment and tire page, and small updates to details online.",
   },
   usedcar: {
     name: "Used-car check page",
