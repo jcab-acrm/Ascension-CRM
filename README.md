@@ -11,6 +11,7 @@ Contact email, phone and booking link are set in `CONFIG` at the top of the scri
 ## Client pages
 - `/clients/mig/`: Mission Infrastructure Group proposal, sample demos and 50% deposit checkout (noindex, not in the nav). Preview of their refreshed site at `/clients/mig/preview/`.
 - Checkout function: `netlify/functions/mig-checkout.mjs` at `/api/mig-checkout`. Prices are fixed in the function. Needs `STRIPE_SECRET_KEY` in Netlify environment variables, then a redeploy.
+- `/clients/auto-care-center/`: growth plan with prices and checkout (noindex, not in the nav). Checkout function: `netlify/functions/auto-care-checkout.mjs` at `/api/auto-care-checkout`, paid in full, prices fixed in the function and repeated in the page's `data-price`. Until `STRIPE_SECRET_KEY` is set, the page says online payment isn't open and shows email and phone instead. It opens by itself after the key is added and the site is redeployed.
 
 ## Quick Start offer (`/quick-start/`)
 - Offer page with checkout at `/quick-start/`, banner in the home page Packages section, thank-you page linking to `/start/`.
